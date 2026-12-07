@@ -1,5 +1,5 @@
 'use client';
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowUpRightIcon, CheckIcon } from '@heroicons/react/24/solid';
@@ -15,8 +15,8 @@ const inputClasses =
 
 const Caution = () => (
   <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true">
-    <path d="M12 2 23 21H1Z" fill="#FFD500" stroke="#101216" strokeWidth="1.8" strokeLinejoin="round" />
-    <path d="M12 9v5m0 3v.4" stroke="#101216" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M12 2 23 21H1Z" className="fill-signal stroke-ink" strokeWidth="1.8" strokeLinejoin="round" />
+    <path d="M12 9v5m0 3v.4" className="stroke-ink" strokeWidth="2.2" strokeLinecap="round" />
   </svg>
 );
 
@@ -30,6 +30,7 @@ const Field = forwardRef(function Field({ id, label, error, as: Control = 'input
       <Control
         id={id}
         ref={ref}
+        required
         className={`${inputClasses} ${Control === 'textarea' ? 'resize-y' : ''}`}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
@@ -47,6 +48,13 @@ const Field = forwardRef(function Field({ id, label, error, as: Control = 'input
 
 const EmailSection = () => {
   const [submitState, setSubmitState] = useState('idle'); // 'idle' | 'success' | 'error'
+  const honeypot = useRef(null);
+  const confirmation = useRef(null);
+
+  // The form is replaced on success, so focus moves to what replaced it.
+  useEffect(() => {
+    if (submitState === 'success') confirmation.current?.focus();
+  }, [submitState]);
 
   const {
     register,
@@ -64,7 +72,7 @@ const EmailSection = () => {
       const response = await fetch('/api/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, hp_field: honeypot.current?.value }),
       });
       const result = await response.json();
 
@@ -86,7 +94,7 @@ const EmailSection = () => {
           Let&apos;s build something that lasts.
         </SectionTitle>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+        <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
           <div>
             <p className="max-w-[40ch] text-xl leading-relaxed">
               I&apos;m open to new roles and freelance work. Send a note about what you&apos;re
@@ -126,11 +134,19 @@ const EmailSection = () => {
                   <span className="flex h-20 w-20 items-center justify-center rounded-full bg-cobalt text-paper">
                     <CheckIcon className="h-10 w-10" aria-hidden="true" />
                   </span>
-                  <p className="head">Message sent</p>
+                  <p ref={confirmation} tabIndex={-1} className="head">
+                    Message sent
+                  </p>
                   <p className="text-lg">Thanks for reaching out, I&apos;ll get back to you soon.</p>
                 </div>
               ) : (
                 <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)} noValidate>
+                  <p className="text-sm">All three fields are required.</p>
+                  {/* Honeypot: people never see it, form-filling bots do. */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="hp_field">Leave this empty</label>
+                    <input ref={honeypot} id="hp_field" name="hp_field" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <Field
                     id="email"
                     label="Your email"
@@ -169,7 +185,11 @@ const EmailSection = () => {
                       </span>
                     </p>
                   )}
-                  <button type="submit" disabled={isSubmitting} className="btn btn-cobalt mt-1 w-full">
+                  <button
+                    type="submit"
+                    aria-disabled={isSubmitting}
+                    onClick={(event) => isSubmitting && event.preventDefault()}
+                    className="btn btn-cobalt mt-1 w-full">
                     {isSubmitting ? 'Sending…' : 'Send message'}
                   </button>
                 </form>

@@ -2,6 +2,14 @@
 module.exports = {
   content: ['./src/app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
+    // In rem, so a reader with large text gets the narrow layout, as with zoom.
+    screens: {
+      sm: '40rem',
+      md: '48rem',
+      lg: '64rem',
+      xl: '80rem',
+      '2xl': '96rem',
+    },
     extend: {
       // Owner's manual: white pages, black ink, one cobalt spot colour.
       // `signal` yellow is for callouts and cautions, nothing else.

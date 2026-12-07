@@ -12,27 +12,27 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(3.75rem, min(7.6vw, 13vh), 6rem)"
+    fontSize: "clamp(min(3.75rem, 18.75vw), min(7.6vw, 13vh), 6rem)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.03em"
     fontVariation: "'wdth' 116"
   numeral:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(6.5rem, 15vw, 13rem)"
+    fontSize: "clamp(min(6.5rem, 32.5vw), 15vw, 13rem)"
     fontWeight: 900
     lineHeight: 0.74
     fontVariation: "'wdth' 64"
   headline:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 4.6vw, 4rem)"
+    fontSize: "clamp(min(2.25rem, 11.25vw), 4.6vw, 4rem)"
     fontWeight: 750
     lineHeight: 1.02
     letterSpacing: "-0.022em"
     fontVariation: "'wdth' 112"
   title:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(1.6rem, 2.4vw, 2.125rem)"
+    fontSize: "clamp(min(1.6rem, 9.5vw), 2.4vw, 2.125rem)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.015em"
@@ -55,7 +55,7 @@ rounded:
 spacing:
   gutter: "20px"
   gutter-sm: "32px"
-  gutter-lg: "48px"
+  gutter-lg: "56px"
   row: "14px"
   block: "48px"
   section: "80px"
@@ -172,11 +172,13 @@ Headings balance their lines, tables use tabular figures, and underlines sit at 
 
 ## Layout
 
-A centred page of 1320px maximum with gutters of 20px, 32px from 640px and 48px from 1024px. Chapters are padded 80px top and bottom, 112px from 1024px. Each chapter opens the same way: a large numeral and title, bottom-aligned, closed by a 2px rule.
+A centred page of 1320px maximum with gutters of 20px, 32px from 640px and 56px from 1024px (wider than the index tabs). Chapters are padded 80px top and bottom, 112px from 1024px. Each chapter opens the same way: a large numeral and title, bottom-aligned, closed by a 2px rule; the title drops under the numeral only when it cannot fit beside it.
+
+Breakpoints are set in rem (the pixel widths here assume 16px text), so a reader with large text gets the narrow layout, as with zoom. Gutters and the smallest display sizes are also capped by viewport width.
 
 Content is laid out like a document: project figures one per row, from 1024px with the figure at seven twelfths and its details beside it (48px column gap, 96px between rows), full-width ruled rows, and two-column definition tables with a fixed term column. Chapter grounds alternate to mark parts of the manual: cobalt for the cover and chapter 1, white for the reference chapters, cobalt for contact, ink for the back cover.
 
-A 64px sticky header carries a 2px ink underline. From 1024px, index tabs sit fixed on the right page edge, and the cover splits into two near-equal columns with the figure pinned while the text scrolls past it. Below 1024px, the tabs become a Contents menu, the figure pins under the header at 30svh, and its printed labels move into a two-column key.
+A 64px sticky header carries a 2px ink underline. From 1024px, index tabs sit fixed on the right page edge, and the cover splits into two near-equal columns with the figure pinned while the text scrolls past it. Below 1024px, the tabs become a Contents menu, the drawing (without its caption) pins under the header at 30svh, and its printed labels move into a two-column key. On narrow screens 500px tall or less (31.25rem), such as a phone on its side or one with very large text, the drawing does not pin and is drawn at 75svh.
 
 ## Elevation & Depth
 
@@ -214,12 +216,14 @@ A screenshot at 16:10, cropped from the top, inside a 1px ink frame, on a shade 
 A 2px ink rule on top, 1px hairlines between rows, bold term in the first column, about 14px row padding. Long inventories stripe alternate rows in shade and join items with commas. A boxed table (2px ink border, shade head) is used for troubleshooting; its active row fills yellow.
 
 ### Inputs / Fields
-- **Style:** White fill, 2px ink border, 3px corners, bold label above, grey placeholder.
+- **Style:** White fill, 2px ink border, 3px corners, bold label above, grey placeholder. All fields are required and the card says so once.
 - **Focus:** Border turns cobalt, plus the global focus outline.
 - **Error:** Shade fill, with a message under the field led by a yellow caution triangle.
 
 ### Navigation
-A white header with the name in the wide cut, a hairline-divided running title (from 1280px), and from 1024px the five section links as plain text with a 3px cobalt underline on the current one, then the cobalt CV button. Index tabs carry a condensed number and a vertical title; the current tab is inked and pulled fully out, others sit 8px tucked and slide out on hover. On small screens, a bordered Contents button opens a ruled list with cobalt numbers.
+A white header with the name in the wide cut, a hairline-divided running title (from 1280px), and from 1024px the five section links as plain text with a 3px cobalt underline on the current one, then the cobalt CV button. Index tabs carry a condensed number and a vertical title; the current tab is inked and pulled fully out, others sit 8px tucked and slide out on hover. On small screens, a bordered Contents button opens a ruled list with cobalt numbers; the list scrolls if the screen is too short, and Escape closes it.
+
+Because the index tabs cross white, cobalt and ink grounds, their focus ring is drawn inside the tab: cobalt on a paper tab, white on the current one, and a focused tab pulls out. A "Skip to content" button appears on first focus.
 
 ### Reply Card
 The contact form as a tear-off card: white on the cobalt band, a scissors drawing and title above a 2px dashed line, fields below.
@@ -228,7 +232,7 @@ The contact form as a tear-off card: white on the cobalt band, a scissors drawin
 Drawn on a 56 unit grid with a 2.5 unit ink stroke, round joins, and exactly one part filled cobalt. Small utility arrows, menu, close and check marks are solid Heroicons.
 
 ### Exploded Drawing
-Six isometric plates that move only vertically, joined by dashed guides, each with a leader line, balloon and two-line label. The plate under discussion fills yellow, with darker yellow sides. Plate sides at rest use two pale cobalt tints local to the drawing. Separation eases over 0.8s with `cubic-bezier(0.16, 1, 0.3, 1)`. Motion explains a mechanism (coming apart, retrying, an alert arriving); reduced-motion preference collapses it.
+Six isometric plates that move only vertically, joined by dashed guides, each with a leader line, balloon and two-line label. Labels are 22 and 18 drawing units, raised to 24 and 20 on desktop screens 640px tall or less. The plate under discussion fills yellow, with darker yellow sides. Plate sides at rest use two pale cobalt tints local to the drawing. Separation eases over 0.8s with `cubic-bezier(0.16, 1, 0.3, 1)`. Motion explains a mechanism (coming apart, retrying, an alert arriving); reduced-motion preference collapses it.
 
 ## Do's and Don'ts
 

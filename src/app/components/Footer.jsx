@@ -8,14 +8,14 @@ const Footer = () => {
       <div className="wrap py-14">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-b border-paper pb-10">
           <p className="head">Dhia Bejaoui</p>
-          <ul className="flex gap-8 text-base font-bold">
+          <ul className="flex flex-wrap gap-8 text-base font-bold">
             {[
               ['GitHub', SOCIAL_LINKS.github],
               ['LinkedIn', SOCIAL_LINKS.linkedin],
               ['CV', '/resume.pdf'],
             ].map(([name, url]) => (
               <li key={name}>
-                <a href={url} target="_blank" rel="noopener" className="underline">
+                <a href={url} target="_blank" rel="noopener" className="hit underline">
                   {name}
                 </a>
               </li>

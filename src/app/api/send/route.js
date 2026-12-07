@@ -14,7 +14,18 @@ function escapeHtml(text) {
 }
 
 export async function POST(req) {
-  const body = await req.json();
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: 'Invalid input' }, { status: 400 });
+  }
+
+  // Honeypot filled in: answer as if sent, so a bot learns nothing.
+  if (body?.hp_field) {
+    return NextResponse.json({ ok: true });
+  }
+
   const parsed = contactSchema.safeParse(body);
 
   if (!parsed.success) {
@@ -36,7 +47,7 @@ export async function POST(req) {
       to: [process.env.TO_EMAIL],
       replyTo: email,
       subject: `Portfolio contact: ${subject}`,
-      html: `<p>From: ${escapeHtml(email)}</p><h1>${escapeHtml(subject)}</h1><p>${escapeHtml(message)}</p>`,
+      html: `<p>From: ${escapeHtml(email)}</p><h1>${escapeHtml(subject)}</h1><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
     });
 
     if (error) {

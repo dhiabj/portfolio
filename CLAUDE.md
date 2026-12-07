@@ -40,12 +40,14 @@ Single-page personal portfolio built with Next.js 13 (App Router) + Tailwind CSS
 The visual identity is a printed consumer owner's manual; the site is light only (`color-scheme: light`). `DESIGN.md` is the full record.
 
 - Palette lives in `tailwind.config.js` under `theme.extend.colors`: `paper`, `shade`, `ink`, `muted`, `rule`, `cobalt`, and `signal`. `signal` yellow is for callouts and cautions only.
-- `src/app/globals.css` defines the recurring devices: `.head`, `.subhead`, `.numeral` (width-axis type), `.btn` variants, `.on-cobalt` focus and selection colours, the drawing's `.layer` motion, and a `prefers-reduced-motion` reset.
+- `src/app/globals.css` defines the recurring devices: `.head`, `.subhead`, `.numeral` (width-axis type), `.btn` variants, `.hit` (finger-sized target for a text link), `.under-figure` (scroll margin below the pinned drawing), `.on-cobalt` focus and selection colours, the drawing's `.layer` motion, and a `prefers-reduced-motion` reset.
+- Breakpoints are in rem (`theme.screens`), so large text gets the narrow layout. Keep any new media query in rem too.
+- `HowItWorks` renders two cuts of `ExplodedDrawing` (compact and wide) and CSS shows one. The top plate loads `/_next/image?url=%2Fimages%2Fprojects%2F3.png&w=750&q=75`; update it if that screenshot is renamed.
 - Motion is CSS only: the drawing's layers move straight up and down as the reader advances.
 
 ### Contact form
 
-`EmailSection.jsx` submits to the `src/app/api/send/route.js` Route Handler, which sends mail via the `resend` package. Both the client form and the API route validate against the shared Zod schema in `src/lib/contactSchema.js` (email, subject 3-120 chars, message 10-2000 chars). The client uses `react-hook-form` + `@hookform/resolvers/zod` (`mode: 'onBlur'`); success/error is tracked in local state and rendered inline, there is no toast provider. Required env vars (see `.env.example`): `RESEND_API_KEY`, `TO_EMAIL` (destination inbox, must be the Resend account owner's address unless a custom sending domain is added), and `NEXT_PUBLIC_CONTACT_FALLBACK_EMAIL` (shown in the form's error state as a mailto fallback).
+`EmailSection.jsx` submits to the `src/app/api/send/route.js` Route Handler, which sends mail via the `resend` package. Both the client form and the API route validate against the shared Zod schema in `src/lib/contactSchema.js` (email, subject 3-120 chars, message 10-2000 chars). A hidden `hp_field` honeypot, read outside the schema, makes the route answer `ok` without sending. There is no rate limit. The client uses `react-hook-form` + `@hookform/resolvers/zod` (`mode: 'onBlur'`); success/error is tracked in local state and rendered inline, there is no toast provider. Required env vars (see `.env.example`): `RESEND_API_KEY`, `TO_EMAIL` (destination inbox, must be the Resend account owner's address unless a custom sending domain is added), and `NEXT_PUBLIC_CONTACT_FALLBACK_EMAIL` (shown in the form's error state as a mailto fallback).
 
 ### Notes / gotchas
 

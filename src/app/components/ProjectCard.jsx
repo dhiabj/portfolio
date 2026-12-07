@@ -5,7 +5,7 @@ import { ArrowUpRightIcon } from '@heroicons/react/24/solid';
 const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const Reference = ({ url }) => (
-  <a href={url} target="_blank" rel="noopener" className="inline-flex items-start gap-1 font-bold [overflow-wrap:anywhere] text-cobalt underline">
+  <a href={url} target="_blank" rel="noopener" className="hit hit-row inline-flex items-start gap-1 font-bold [overflow-wrap:anywhere] text-cobalt underline">
     {/* Long addresses wrap after a dot, slash or hyphen, never inside a word. */}
     <span>
       {bare(url)
@@ -22,7 +22,7 @@ const Reference = ({ url }) => (
 );
 
 const Row = ({ label, children }) => (
-  <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-rule py-2.5">
+  <div className="grid grid-cols-[min(6.5rem,32vw)_minmax(0,1fr)] gap-4 border-b border-rule py-2.5 [overflow-wrap:anywhere]">
     <dt className="font-bold">{label}</dt>
     <dd>{children}</dd>
   </div>
@@ -79,7 +79,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
       </div>
 
       <div>
-        <div className="flex items-baseline gap-4 border-b-2 border-ink pb-3">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-ink pb-3">
           <span className="whitespace-nowrap text-sm font-extrabold">Fig. {figure}</span>
           <h3 className="subhead">{title}</h3>
         </div>

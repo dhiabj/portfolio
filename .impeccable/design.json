@@ -30,10 +30,10 @@
       { "name": "retry-spin", "value": "1.1s linear infinite", "purpose": "Retry arrows while a retry is shown." }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" }
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "xl", "value": "80rem" }
     ]
   },
   "components": [
@@ -75,7 +75,7 @@
       "refersTo": "index-tab",
       "description": "Thumb tabs on the right page edge; the current one is inked and pulled out.",
       "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-on\" href=\"#\"><b>1</b><span>How it works</span></a><a class=\"ds-tab\" href=\"#\"><b>2</b><span>Work</span></a></nav>",
-      "css": ".ds-tabs { display: flex; flex-direction: column; align-items: flex-end; } .ds-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px; height: 120px; padding: 4px 0; margin-top: -2px; border: 2px solid #101216; border-right: 0; border-radius: 8px 0 0 8px; background: #FFFFFF; color: #101216; text-decoration: none; transform: translateX(8px); transition: transform .2s; font-family: Archivo, system-ui, sans-serif; } .ds-tab b { font-size: 24px; font-weight: 900; font-variation-settings: 'wdth' 64; line-height: 1; } .ds-tab span { writing-mode: vertical-rl; font-size: 12px; font-weight: 700; white-space: nowrap; } .ds-tab:hover { transform: none; } .ds-tab-on { background: #101216; color: #FFFFFF; transform: none; } .ds-tab:focus-visible { outline: 3px solid #1B3FD6; outline-offset: 3px; }"
+      "css": ".ds-tabs { display: flex; flex-direction: column; align-items: flex-end; } .ds-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px; height: 120px; padding: 4px 0; margin-top: -2px; border: 2px solid #101216; border-right: 0; border-radius: 8px 0 0 8px; background: #FFFFFF; color: #101216; text-decoration: none; transform: translateX(8px); transition: transform .2s; font-family: Archivo, system-ui, sans-serif; } .ds-tab b { font-size: 24px; font-weight: 900; font-variation-settings: 'wdth' 64; line-height: 1; } .ds-tab span { writing-mode: vertical-rl; font-size: 12px; font-weight: 700; white-space: nowrap; } .ds-tab:hover { transform: none; } .ds-tab-on { background: #101216; color: #FFFFFF; transform: none; } .ds-tab:focus-visible { transform: none; outline: 3px solid #1B3FD6; outline-offset: -6px; } .ds-tab-on:focus-visible { outline-color: #FFFFFF; }"
     },
     {
       "name": "Balloon Key",

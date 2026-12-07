@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ExplodedDrawing, { PARTS } from './ExplodedDrawing';
 import useCurrentBlock from './useCurrentBlock';
+import SectionTitle from './SectionTitle';
 
 const STAGE_MS = 1500;
 
@@ -47,7 +48,7 @@ const Troubleshooting = ({ fault, onBreak }) => {
 
   return (
     <>
-      <div className="on-paper mt-6 overflow-hidden rounded-[3px] border-2 border-ink bg-paper text-ink">
+      <div className="on-paper mt-6 overflow-x-auto rounded-[3px] border-2 border-ink bg-paper text-ink">
         <table className="w-full border-collapse text-left text-sm sm:text-base [&_td]:p-2 [&_th]:p-2 sm:[&_td]:p-3 sm:[&_th]:p-3">
           <caption className="sr-only">Troubleshooting: what happens when a source fails</caption>
           <thead>
@@ -80,7 +81,8 @@ const Troubleshooting = ({ fault, onBreak }) => {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button type="button" className="btn btn-paper" aria-disabled={playing} onClick={() => !playing && onBreak()}>
+        {/* The scroll margin keeps a focused button clear of the pinned drawing. */}
+        <button type="button" className="btn btn-paper under-figure" aria-disabled={playing} onClick={() => !playing && onBreak()}>
           {playing ? 'Playing…' : fault === -1 ? 'Break one source' : 'Break it again'}
         </button>
         <p className="min-h-[1.5rem] font-bold" role="status">
@@ -106,7 +108,7 @@ const HowItWorks = ({ children }) => {
   const active = Math.max(useCurrentBlock(getBlocks, wide ? 0.5 : 0.8), 0) - 1;
 
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)');
+    const query = window.matchMedia('(min-width: 64rem)');
     const sync = () => setWide(query.matches);
     sync();
     query.addEventListener('change', sync);
@@ -141,16 +143,24 @@ const HowItWorks = ({ children }) => {
           {children}
         </div>
 
-        {/* `contents` on small screens lets the figure stay pinned through section 1. */}
+        {/* `contents` on small screens lets the drawing, without its caption, stay
+            pinned through section 1. */}
         <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
-          <figure className="sticky top-[var(--header)] z-10 -mx-5 border-b-2 border-paper bg-cobalt px-5 py-3 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex lg:h-[calc(100svh-var(--header))] lg:flex-col lg:justify-center lg:border-b-0 lg:px-0 lg:py-6">
-            <div className="lg:pr-[30%]">
+          <figure className="contents lg:sticky lg:top-[var(--header)] lg:z-10 lg:flex lg:h-[calc(100svh-var(--header))] lg:flex-col lg:justify-center lg:bg-cobalt lg:py-6">
+            <div className="pinned-figure sticky top-[var(--header)] z-10 -mx-[var(--gutter)] border-b-2 border-paper bg-cobalt px-[var(--gutter)] py-2 lg:static lg:mx-0 lg:border-b-0 lg:px-0 lg:py-0 lg:pr-[30%]">
+              {/* Both cuts are in the server HTML and CSS picks one, so phones never flash the wide one. */}
               <ExplodedDrawing
                 open={active >= 0}
-                compact={!wide}
+                compact
                 lit={lit}
                 fault={shownFault}
-                className="mx-auto block h-[30svh] w-full lg:h-auto lg:max-h-[calc(100svh-var(--header)-6rem)]"
+                className="pinned-drawing mx-auto block h-[30svh] w-full lg:hidden"
+              />
+              <ExplodedDrawing
+                open={active >= 0}
+                lit={lit}
+                fault={shownFault}
+                className="mx-auto hidden h-auto max-h-[calc(100svh-var(--header)-6rem)] w-full lg:block"
               />
             </div>
             <figcaption className="mt-2 text-sm lg:mt-5 lg:border-t lg:border-paper lg:pt-3">
@@ -163,9 +173,9 @@ const HowItWorks = ({ children }) => {
           </figure>
         </div>
 
-        <section id="how" className="scroll-mt-[calc(var(--header)+36svh)] pb-16 pt-14 lg:col-start-1 lg:row-start-2 lg:scroll-mt-16 lg:pb-24 lg:pt-8">
+        <section id="how" className="under-figure pb-16 pt-14 lg:col-start-1 lg:row-start-2 lg:pb-24 lg:pt-8">
           {/* Small screens have no printed labels on the drawing, so it gets a key. */}
-          <ol className="mb-12 grid grid-cols-2 gap-x-4 gap-y-3 text-sm lg:hidden" aria-label="Parts of Fig. 1">
+          <ol className="mb-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,8rem),1fr))] gap-x-4 gap-y-3 text-sm lg:hidden" aria-label="Parts of Fig. 1">
             {PARTS.map((part, i) => (
               <li key={part.name} className="flex items-start gap-2">
                 <Balloon n={i + 1} />
@@ -177,12 +187,9 @@ const HowItWorks = ({ children }) => {
             ))}
           </ol>
 
-          <div className="flex items-end gap-5 border-b-2 border-paper pb-5">
-            <span className="numeral" aria-hidden="true">
-              1
-            </span>
-            <h2 className="head">How it works</h2>
-          </div>
+          <SectionTitle n={1} tone="border-paper">
+            How it works
+          </SectionTitle>
 
           {STEPS.map((step, i) => (
             <div

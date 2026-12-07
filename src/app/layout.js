@@ -9,8 +9,11 @@ const archivo = Archivo({
   display: 'swap',
 });
 
+// One word in the footer: a single weight, fetched only when the text needs it.
 const kufi = Noto_Kufi_Arabic({
   subsets: ['arabic'],
+  weight: '400',
+  preload: false,
   variable: '--font-arabic',
   display: 'swap',
 });

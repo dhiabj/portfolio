@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Bars2Icon, XMarkIcon } from '@heroicons/react/24/solid';
 import useCurrentBlock from './useCurrentBlock';
@@ -16,14 +16,26 @@ const sectionNodes = () => SECTIONS.map(({ id }) => document.getElementById(id))
 
 const Navbar = () => {
   const [menu, setMenu] = useState(false);
+  const toggle = useRef(null);
   // The open section's tab is inked.
   const current = SECTIONS[useCurrentBlock(sectionNodes, 0.4)]?.id;
 
+  useEffect(() => {
+    if (!menu) return undefined;
+    const close = (event) => {
+      if (event.key !== 'Escape') return;
+      setMenu(false);
+      toggle.current?.focus();
+    };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [menu]);
+
   return (
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper">
-      <nav className="wrap flex h-[calc(var(--header)-2px)] items-stretch justify-between gap-4" aria-label="Contents">
-        <Link href="/#" className="flex items-center gap-3 whitespace-nowrap">
-          <span className="text-lg font-extrabold tracking-tight" style={{ fontVariationSettings: "'wdth' 112" }}>
+      <nav className="wrap header-bar flex h-[calc(var(--header)-2px)] items-stretch justify-between gap-[min(1rem,3vw)]" aria-label="Contents">
+        <Link href="/#" className="flex min-w-0 items-center gap-3 leading-tight lg:whitespace-nowrap">
+          <span className="text-lg font-extrabold leading-tight tracking-tight" style={{ fontVariationSettings: "'wdth' 112" }}>
             Dhia Bejaoui
           </span>
           <span className="hidden border-l border-rule pl-3 text-sm text-muted xl:inline">Owner&apos;s manual</span>
@@ -63,7 +75,7 @@ const Navbar = () => {
                 <a
                   href={`#${id}`}
                   aria-current={isOpen ? 'location' : undefined}
-                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/5))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-transform duration-200 ${isOpen ? 'translate-x-0 bg-ink text-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
+                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/5))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-transform duration-200 focus-visible:translate-x-0 focus-visible:[outline-offset:-6px] ${isOpen ? 'translate-x-0 bg-ink text-paper focus-visible:outline-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
                   <span className="text-[length:min(1.5rem,3.4svh)] font-black leading-none" style={{ fontVariationSettings: "'wdth' 64" }}>
                     {n}
                   </span>
@@ -75,18 +87,19 @@ const Navbar = () => {
         </ul>
 
         <button
+          ref={toggle}
           type="button"
           aria-expanded={menu}
           aria-controls="contents-menu"
           onClick={() => setMenu((v) => !v)}
-          className="my-auto flex h-11 items-center gap-2 rounded-[3px] border-2 border-ink px-3 text-sm font-bold lg:hidden">
+          className="my-auto flex h-11 min-w-[2.75rem] shrink-0 items-center justify-center gap-2 rounded-[3px] border-2 border-ink px-3 text-sm font-bold lg:hidden">
           {menu ? <XMarkIcon className="h-5 w-5" aria-hidden="true" /> : <Bars2Icon className="h-5 w-5" aria-hidden="true" />}
-          Contents
+          <span className="header-label">Contents</span>
         </button>
       </nav>
 
       {menu && (
-        <ul id="contents-menu" className="wrap border-t-2 border-ink pb-3 lg:hidden">
+        <ul id="contents-menu" className="wrap max-h-[calc(100svh-var(--header))] overflow-y-auto overscroll-contain border-t-2 border-ink pb-3 lg:hidden">
           {SECTIONS.map(({ n, title, id }) => (
             <li key={id} className="border-b border-rule">
               <a href={`#${id}`} onClick={() => setMenu(false)} className="flex items-baseline gap-4 py-3 text-lg font-bold">

@@ -74,14 +74,14 @@ const AboutSection = () => {
               key={name}
               className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 border-b border-rule px-3 py-3.5 sm:grid-cols-[minmax(0,1fr)_19rem_4rem]">
               <dt className="col-span-2 font-bold sm:col-span-1">{name}</dt>
-              <dd>{issuer}</dd>
+              <dd className="[overflow-wrap:anywhere]">{issuer}</dd>
               <dd className="sm:text-right">
                 <a
                   href={url}
                   target="_blank"
                   rel="noopener"
                   aria-label={`Verify ${name}`}
-                  className="font-bold text-cobalt underline">
+                  className="hit font-bold text-cobalt underline">
                   Verify
                 </a>
               </dd>
