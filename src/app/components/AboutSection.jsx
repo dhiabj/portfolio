@@ -52,11 +52,10 @@ const AboutSection = () => {
           <p className="max-w-[58ch]">
             On top of that I build fast, accessible interfaces with React, Next.js and Vue. I like
             shipping things that run in production and keep running, and I pick up whatever a project
-            needs to get there.
-          </p>
-          <p className="lg:col-span-2">
-            I use <mark className="bg-signal px-1 font-bold text-ink">Claude Code</mark> with custom rules,
-            reusable prompts and skill-based workflows.
+            needs to get there.{' '}
+            <mark className="box-decoration-clone bg-signal px-1 text-ink">
+              I use Claude Code with custom rules, reusable prompts and skill-based workflows.
+            </mark>
           </p>
         </div>
 

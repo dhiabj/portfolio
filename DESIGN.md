@@ -135,7 +135,7 @@ A printed palette: paper, ink and one cobalt spot colour, with a yellow marker h
 - **Cover Cobalt** (cobalt): The cover and chapter 1, the contact chapter, primary buttons on paper, text links on paper, the filled part of each pictogram, focus rings, selection, caret and scrollbar.
 
 ### Secondary
-- **Callout Yellow** (signal): Numbered balloons, caution triangles, the drawing layer under discussion, the failed source, the active troubleshooting row, and the marked "Claude Code" in About. Always carries ink on top.
+- **Callout Yellow** (signal): Numbered balloons, caution triangles, the drawing layer under discussion, the failed source, the active troubleshooting row, and the marked Claude Code sentence in About. Always carries ink on top.
 
 ### Neutral
 - **Page White** (paper): Page ground, reply card, tables set on cobalt, and all type on cobalt or ink.
