@@ -13,9 +13,10 @@ const SKILL_GROUPS = [
   { label: 'Tooling', items: ['Claude Code', 'Docker', 'GitHub Actions', 'Git'] },
 ];
 
+// [school, field and city, graduation]
 const EDUCATION = [
-  ['ESPRIT', 'Engineering & Technologies, Tunis'],
-  ['ISSATM', 'Applied Sciences & Technology, Mateur'],
+  ['ESPRIT', 'Engineering & Technologies, Tunis', 'December 2024'],
+  ['ISSATM', 'Applied Sciences & Technology, Mateur', 'July 2021'],
 ];
 
 // [name, issuer and date, public verification page]
@@ -52,6 +53,10 @@ const AboutSection = () => {
             On top of that I build fast, accessible interfaces with React, Next.js and Vue. I like
             shipping things that run in production and keep running, and I pick up whatever a project
             needs to get there.
+          </p>
+          <p className="lg:col-span-2">
+            I use <mark className="bg-signal px-1 font-bold text-ink">Claude Code</mark> with custom rules,
+            reusable prompts and skill-based workflows.
           </p>
         </div>
 
@@ -91,12 +96,13 @@ const AboutSection = () => {
 
         <h3 className="subhead mt-20">Education</h3>
         <dl className="mt-5 border-t-2 border-ink">
-          {EDUCATION.map(([school, detail]) => (
+          {EDUCATION.map(([school, detail, graduated]) => (
             <div
               key={school}
-              className="grid gap-1 border-b border-rule px-3 py-3.5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
+              className="grid gap-1 border-b border-rule px-3 py-3.5 sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:gap-6">
               <dt className="font-bold">{school}</dt>
               <dd>{detail}</dd>
+              <dd className="sm:text-right">Graduated {graduated}</dd>
             </div>
           ))}
         </dl>
