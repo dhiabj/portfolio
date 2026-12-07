@@ -1,115 +1,68 @@
-'use client';
-import React, { useRef } from 'react';
+import React from 'react';
 import ProjectCard from './ProjectCard';
-import { motion, useInView } from 'framer-motion';
+import SectionTitle from './SectionTitle';
 
 const projectsData = [
   {
-    id: 4,
-    title: 'Sparkling',
-    kind: 'company website',
-    description:
-      "The public site for Sparkling Co. Ltd, a Swiss-British software agency and startup studio. Built end to end in under a week using an internal Claude Code plugin, with reusable, type-safe UI components and automated testing baked in from the start.",
-    image: '/images/projects/4.png',
-    previewUrl: 'https://www.sparkling.co.com/',
-    skills: [
-      'Next.js',
-      'Tailwind CSS',
-      'Untitled UI',
-      'React Hook Form',
-      'Zod',
-      'Playwright',
-    ],
-  },
-  {
-    id: 3,
+    slug: 'sarrafli',
     title: 'Sarrafli',
-    kind: 'data platform',
+    kind: 'Data platform',
     description:
-      'A full-stack app aggregating live currency exchange rates from 13 Tunisian banks and the Central Bank of Tunisia. Trilingual (FR/EN/AR) RTL experience backed by an async scraping pipeline with scheduled jobs, automatic retries, and email alerts on failure.',
+      "Shows today's exchange rates from 14 Tunisian banks and the Central Bank of Tunisia, in French, English and Arabic. It collects them on a schedule, tries again when a source fails, and sends an email if it still cannot.",
+    callouts: [
+      [36, 33, 'The best rate today'],
+      [70, 34, 'Currency converter'],
+      [82, 9, 'Three languages'],
+    ],
     image: '/images/projects/3.png',
     previewUrl: 'https://sarrafli.net/',
-    skills: [
-      'Next.js',
-      'FastAPI',
-      'MongoDB',
-      'APScheduler',
-      'next-intl',
-      'Untitled UI',
-      'Docker',
-      'Playwright',
-    ],
+    skills: ['Next.js', 'FastAPI', 'MongoDB', 'APScheduler', 'next-intl', 'Untitled UI', 'Docker', 'Playwright'],
   },
   {
-    id: 2,
-    title: 'CodeSensei',
-    kind: 'ai tooling',
+    slug: 'sparkling',
+    title: 'Sparkling',
+    kind: 'Company website',
     description:
-      'An AI-powered code review app that gives developers actionable feedback on code quality across multiple languages, using Google Gemini. Auth, email, and analysis pipeline built on a NestJS + MongoDB backend with a Vue 3 front end.',
+      'The public website of Sparkling Co. Ltd, a Swiss-British software agency and startup studio. Built end to end in under a week with the help of an internal Claude Code plugin, with automated tests from the start.',
+    callouts: [
+      [56, 28, 'What the company does'],
+      [26, 68, 'Booking a call'],
+      [47, 5, 'Finding your way'],
+    ],
+    image: '/images/projects/4.png',
+    previewUrl: 'https://www.sparkling.co.com/',
+    skills: ['Next.js', 'Tailwind CSS', 'Untitled UI', 'React Hook Form', 'Zod', 'Playwright'],
+  },
+  {
+    slug: 'codesensei',
+    title: 'CodeSensei',
+    kind: 'AI tooling',
+    description:
+      'Give it a piece of code and it tells you how to make it better, in several programming languages, using Google Gemini. It has its own sign-in and email.',
+    callouts: [
+      [35, 28, 'Your code'],
+      [92, 37, 'The review'],
+      [6, 31, 'Past reviews'],
+    ],
     image: '/images/projects/1.png',
-    gitUrl: 'https://github.com/dhiabj/CodeSensei.git',
+    gitUrl: 'https://github.com/dhiabj/CodeSensei',
     previewUrl: 'https://code-sensei-five.vercel.app/',
     skills: ['Vue 3', 'NestJS', 'MongoDB', 'Gemini API', 'Pinia', 'JWT'],
-  },
-  {
-    id: 1,
-    title: 'Weather App',
-    kind: 'web app',
-    description:
-      'A responsive single-page weather app showing current conditions for any location worldwide, with dynamic backgrounds, search history, and unit conversion. Built on the OpenWeather API.',
-    image: '/images/projects/2.png',
-    gitUrl: 'https://github.com/dhiabj/weather-app.git',
-    previewUrl: 'https://weather-app-beryl-seven-94.vercel.app/',
-    skills: ['Next.js', 'TypeScript', 'Tailwind CSS', 'OpenWeather API'],
   },
 ];
 
 const ProjectsSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-
-  const cardVariants = {
-    initial: { y: 40, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
-  };
-
   return (
-    <section id="projects" className="scroll-mt-24 py-20 lg:py-28">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow mb-4">
-            <span className="text-teal">{'//'}</span> selected work
-          </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-text sm:text-4xl">
-            Systems currently in production.
-          </h2>
+    <section id="projects" className="scroll-mt-16 py-20 lg:py-28">
+      <div className="wrap">
+        <SectionTitle n={2}>Systems currently in production.</SectionTitle>
+        <div className="mt-12 flex flex-col gap-20 lg:mt-16 lg:gap-24">
+          {projectsData.map((project, index) => (
+            // Fig. 1 is the exploded drawing, so projects start at 2.
+            <ProjectCard key={project.slug} {...project} figure={index + 2} />
+          ))}
         </div>
-        <p className="font-mono text-xs text-faint">
-          {projectsData.length} of {projectsData.length} · all deployed
-        </p>
       </div>
-
-      <ul ref={ref} className="flex flex-col gap-6 lg:gap-8">
-        {projectsData.map((project, index) => (
-          <motion.li
-            key={project.id}
-            variants={cardVariants}
-            initial="initial"
-            animate={isInView ? 'animate' : 'initial'}
-            transition={{ duration: 0.4, delay: index * 0.12 }}>
-            <ProjectCard
-              index={index}
-              title={project.title}
-              kind={project.kind}
-              description={project.description}
-              imgUrl={project.image}
-              gitUrl={project.gitUrl}
-              skills={project.skills}
-              previewUrl={project.previewUrl}
-            />
-          </motion.li>
-        ))}
-      </ul>
     </section>
   );
 };

@@ -1,24 +1,20 @@
 import './globals.css';
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Archivo, Noto_Kufi_Arabic } from 'next/font/google';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/siteConfig';
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ['latin'],
+  axes: ['wdth'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
+// One word in the footer: a single weight, fetched only when the text needs it.
+const kufi = Noto_Kufi_Arabic({
+  subsets: ['arabic'],
+  weight: '400',
+  preload: false,
+  variable: '--font-arabic',
   display: 'swap',
 });
 
@@ -29,24 +25,21 @@ export const metadata = {
   },
   description: SITE_DESCRIPTION,
   metadataBase: new URL(SITE_URL),
+  themeColor: '#1B3FD6',
   keywords: [
     'Next.js',
     'React.js',
     'JavaScript',
     'TypeScript',
-    'JAVA',
     'HTML5',
     'CSS3',
-    'SASS',
     'PHP',
     'SQL',
     'Symfony',
     'Redux',
     'React Native',
     'Tailwind CSS',
-    'Angular',
     'Firebase',
-    'Spring Boot',
     'MongoDB',
     'Express.js',
     'Node.js',
@@ -93,7 +86,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} font-sans`}>
+        className={`${archivo.variable} ${kufi.variable} font-sans`}>
         {children}
       </body>
     </html>

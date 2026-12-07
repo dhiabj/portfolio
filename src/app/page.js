@@ -1,7 +1,8 @@
-import HeroSection from './components/HeroSection';
 import Navbar from './components/Navbar';
-import AboutSection from './components/AboutSection';
+import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
+import ServicesSection from './components/ServicesSection';
+import AboutSection from './components/AboutSection';
 import EmailSection from './components/EmailSection';
 import Footer from './components/Footer';
 import { SITE_URL, SITE_DESCRIPTION, SOCIAL_LINKS } from '@/lib/siteConfig';
@@ -19,19 +20,25 @@ const personJsonLd = {
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col bg-ink">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
+      <a
+        href="#main"
+        className="btn btn-cobalt sr-only focus:not-sr-only focus:!fixed focus:left-3 focus:top-2 focus:z-50 focus:!px-6">
+        Skip to content
+      </a>
       <Navbar />
-      <div className="container mx-auto flex-1 px-6 pt-14 lg:px-12">
+      <main id="main" className="scroll-mt-16 overflow-x-clip">
         <HeroSection />
-        <AboutSection />
         <ProjectsSection />
+        <ServicesSection />
+        <AboutSection />
         <EmailSection />
-      </div>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
