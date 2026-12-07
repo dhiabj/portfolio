@@ -83,7 +83,7 @@ const AboutSection = () => {
             project needs to get there.{' '}
             <mark className="box-decoration-clone bg-signal px-1 text-ink">
               I also use Claude Code with custom rules, reusable prompts and skill-based workflows
-            </mark>
+            </mark>{' '}
             to move faster without lowering engineering standards.
           </p>
         </div>
