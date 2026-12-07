@@ -23,6 +23,8 @@ export async function POST(req) {
 
   // Honeypot filled in: answer as if sent, so a bot learns nothing.
   if (body?.hp_field) {
+    // Logged so a real visitor caught by autofill can be noticed.
+    console.warn('Contact form: honeypot filled, message not sent');
     return NextResponse.json({ ok: true });
   }
 

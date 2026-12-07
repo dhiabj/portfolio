@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import HowItWorks from './HowItWorks';
 
 const HeroSection = () => {
@@ -19,18 +18,18 @@ const HeroSection = () => {
         <p className="mt-4 text-lg">Fullstack and systems engineer in Bizerte, Tunisia (UTC+1).</p>
 
         <div className="mt-7 flex flex-wrap gap-4">
-          <Link href="#projects" className="btn btn-paper">
+          <a href="#projects" className="btn btn-paper">
             See the work
-          </Link>
+          </a>
           <a href="/resume.pdf" target="_blank" rel="noopener" className="btn btn-outline">
             Download CV
           </a>
         </div>
 
         <p className="mt-7">
-          <Link href="#contact" className="hit font-bold underline">
+          <a href="#contact" className="hit font-bold underline">
             Available for work
-          </Link>
+          </a>
         </p>
       </div>
     </HowItWorks>

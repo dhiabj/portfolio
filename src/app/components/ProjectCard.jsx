@@ -55,7 +55,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
               src={image}
               alt=""
               fill
-              sizes="(max-width: 1024px) 100vw, 740px"
+              sizes="(max-width: 64rem) 100vw, 740px"
               className="object-cover object-top"
             />
             {callouts.map(([x, y, label], i) => (

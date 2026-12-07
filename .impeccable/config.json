@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font-size",
+        "value": "24px",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-07T16:31:50.991Z",
+        "reason": "model triage: SVG viewBox units for the drawing labels (ExplodedDrawing.jsx:196-199), not page type"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "20px",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-07T16:31:51.055Z",
+        "reason": "model triage: SVG viewBox units for the drawing labels (ExplodedDrawing.jsx:196-199), not page type"
+      }
+    ]
+  }
+}

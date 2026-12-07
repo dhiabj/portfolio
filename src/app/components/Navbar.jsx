@@ -31,8 +31,14 @@ const Navbar = () => {
     return () => window.removeEventListener('keydown', close);
   }, [menu]);
 
+  // The menu closes once focus moves on to the page. No target means a click on
+  // something unfocusable (Safari does this for links), so it stays open.
+  const closeOnLeave = ({ currentTarget, relatedTarget }) => {
+    if (relatedTarget && !currentTarget.contains(relatedTarget)) setMenu(false);
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper">
+    <header onBlur={closeOnLeave} className="sticky top-0 z-40 border-b-2 border-ink bg-paper">
       <nav className="wrap header-bar flex h-[calc(var(--header)-2px)] items-stretch justify-between gap-[min(1rem,3vw)]" aria-label="Contents">
         <Link href="/#" className="flex min-w-0 items-center gap-3 leading-tight lg:whitespace-nowrap">
           <span className="text-lg font-extrabold leading-tight tracking-tight" style={{ fontVariationSettings: "'wdth' 112" }}>

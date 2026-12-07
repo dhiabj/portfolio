@@ -18,15 +18,6 @@ const kufi = Noto_Kufi_Arabic({
   display: 'swap',
 });
 
-const DIRECTION_CONTRACT = `<!--
-THESIS: Dhia documented like a dependable product, in plain language; refuses the dark terminal portfolio.
-OWN-WORLD: 1970s consumer manual: white pages, black ink, cobalt cover, yellow only for callouts and cautions, flat exploded drawing, numbered balloons, index tabs, ruled spec tables, wide Archivo.
-STORY: meet the product, watch it come apart, see what happens when it breaks, compare figures, pick a function, register.
-FIRST VIEWPORT: index tabs; cobalt cover with the name huge, one line, See the work and Download CV; right, Sarrafli drawn as six labelled layers.
-FORM: owner's manual, assigned candidate 7 of 7, seed 36f2760a; user returned to it after a riso build.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
--->`;
-
 export const metadata = {
   title: {
     template: '%s | Dhia Bejaoui',
@@ -96,7 +87,6 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body
         className={`${archivo.variable} ${kufi.variable} font-sans`}>
-        <div hidden dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }} />
         {children}
       </body>
     </html>

@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import SectionTitle from './SectionTitle';
 
 // Pictograms share one 2.5 stroke and one cobalt part each.
@@ -87,18 +86,18 @@ const ServicesSection = () => {
               </svg>
               <h3 className="subhead">{service.name}</h3>
               <p className="col-span-2 max-w-[52ch] text-lg leading-relaxed lg:col-span-1">{service.body}</p>
-              <Link
+              <a
                 href={service.proof[1]}
                 className="hit col-span-2 w-fit font-bold text-cobalt underline lg:col-span-1 lg:justify-self-end">
                 See {service.proof[0]}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
 
-        <Link href="#contact" className="btn btn-cobalt mt-10">
+        <a href="#contact" className="btn btn-cobalt mt-10">
           Tell me what you need
-        </Link>
+        </a>
       </div>
     </section>
   );

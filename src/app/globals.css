@@ -67,6 +67,12 @@ a {
   outline-color: var(--cobalt);
 }
 
+/* A focused control stops below the sticky header, outline included. Not
+   scroll-padding on html: that scrolls the page when a header control takes focus. */
+:is(main, footer) :is(a, button, input, textarea, [tabindex]) {
+  scroll-margin-top: calc(var(--header) + 0.5rem);
+}
+
 h1,
 h2,
 h3 {
