@@ -23,22 +23,25 @@ There is no test suite configured in this repo.
 
 ## Architecture
 
-Single-page personal portfolio built with Next.js 13 (App Router) + Tailwind CSS + Framer Motion. Deployed at https://dhiabejaoui.com/ (the old https://dhia-portfolio.vercel.app/ domain redirects to it).
+Single-page personal portfolio built with Next.js 13 (App Router) + Tailwind CSS. Deployed at https://dhiabejaoui.com/ (the old https://dhia-portfolio.vercel.app/ domain redirects to it).
 
-- `src/app/page.js` composes the whole site as one page: `Navbar`, then `HeroSection`, `AboutSection`, `ProjectsSection`, `EmailSection` inside a container, then `Footer`. There is no routing beyond this single page.
-- `src/app/layout.js` sets global metadata (title template/description/keywords for SEO) and loads three Google fonts as CSS variables (`Inter` → `--font-sans`, `Space_Grotesk` → `--font-display`, `JetBrains_Mono` → `--font-mono`).
-- `src/app/components/` holds all UI components, each a self-contained section or widget (no shared component library elsewhere).
-- Content is hardcoded as JS data literals inside components rather than pulled from a CMS or JSON files. To add/edit a project, skill, or credential, edit these arrays directly:
-  - `ProjectsSection.jsx`: `projectsData` array (`title`, `kind`, `description`, `image`, `previewUrl`, optional `gitUrl`, `skills`) rendered as a vertical list of `ProjectCard`s. This is a plain list, not a filterable/tagged grid.
-  - `AboutSection.jsx`: `SKILL_GROUPS` (categorized tech "spec sheet") and `CREDENTIALS` (education/certifications) drive static content. Not tabbed.
+- `src/app/page.js` composes the whole site as one page: `Navbar`, then `HeroSection` (cover plus section 1, "How it works"), `ProjectsSection`, `ServicesSection`, `AboutSection`, `EmailSection`, then `Footer`. There is no routing beyond this single page.
+- `src/app/layout.js` sets global metadata (title template/description/keywords for SEO) and loads two Google fonts as CSS variables (`Archivo` with its width axis as `--font-sans`, `Noto_Kufi_Arabic` as `--font-arabic`).
+- `src/app/components/` holds all UI components. `HeroSection` passes the cover into `HowItWorks`, which keeps `ExplodedDrawing` (Sarrafli in six layers) sticky while the explanation scrolls and runs the "Break one source" walkthrough. `SectionTitle` is the numbered chapter heading.
+- Content is hardcoded as JS data literals inside components rather than pulled from a CMS or JSON files. To add/edit a project, service, skill, or credential, edit these arrays directly:
+  - `ProjectsSection.jsx`: `projectsData` array (`slug`, `title`, `kind`, `description`, `image`, `previewUrl`, optional `gitUrl`, `skills`). Order sets the figure numbers (Fig. 2 onward; Fig. 1 is the drawing).
+  - `ServicesSection.jsx`: `SERVICES`; each service links to the project (by `slug`) that proves it, and names its figure number by hand.
+  - `AboutSection.jsx`: `SKILL_GROUPS`, `CERTIFICATIONS`, and `EDUCATION`.
+  - `HowItWorks.jsx` / `ExplodedDrawing.jsx`: `STEPS`, `FAULTS`, `TROUBLES`, and `PARTS`.
+  - `Navbar.jsx`: `SECTIONS` (header links and the index tabs on the right edge; the tab numbers must match each `SectionTitle`).
 
 ### Design system
 
-The visual identity is an "instrument / console" theme; there is no light mode (`color-scheme: dark`).
+The visual identity is a printed consumer owner's manual; the site is light only (`color-scheme: light`). `DESIGN.md` is the full record.
 
-- Palette lives in `tailwind.config.js` under `theme.extend.colors`: `ink` (base bg), `panel`/`panel-2` (raised surfaces), `line`/`line-soft` (borders), `text`/`muted`/`faint` (type), and two signal colors, `amber` (active/CTA) and `teal` (live/links), each with a `-dim` variant. Use these semantic names; do not reintroduce old `primary`/`secondary` or `bg-[#121212]` literals.
-- `src/app/globals.css` defines the recurring structural devices: a faint engineering-grid page background, the `.eyebrow` monospace label utility (used to head every section, e.g. `// about`), `.hero-glow`, `::selection`, focus-visible outlines, and a `prefers-reduced-motion` reset.
-- Framer Motion drives scroll-in reveals; custom keyframes/animations (`pulse-dot`, `fade-up`, `draw-x`, `feed`) are defined in `tailwind.config.js`.
+- Palette lives in `tailwind.config.js` under `theme.extend.colors`: `paper`, `shade`, `ink`, `muted`, `rule`, `cobalt`, and `signal`. `signal` yellow is for callouts and cautions only.
+- `src/app/globals.css` defines the recurring devices: `.head`, `.subhead`, `.numeral` (width-axis type), `.btn` variants, `.on-cobalt` focus and selection colours, the drawing's `.layer` motion, and a `prefers-reduced-motion` reset.
+- Motion is CSS only: the drawing's layers move straight up and down as the reader advances.
 
 ### Contact form
 
@@ -47,4 +50,4 @@ The visual identity is an "instrument / console" theme; there is no light mode (
 ### Notes / gotchas
 
 - Path alias `@/*` maps to `src/*` (configured in `jsconfig.json`).
-- Tailwind `content` globs also reference `src/pages/**` and `src/components/**`, but those directories don't exist; only `src/app/**` is in use.
+- Tailwind `content` only scans `src/app/**`.

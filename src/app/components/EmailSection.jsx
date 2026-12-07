@@ -1,16 +1,49 @@
 'use client';
-import React, { useState } from 'react';
+import React, { forwardRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckIcon } from '@heroicons/react/24/solid';
-import GithubIcon from '../../../public/github-icon.svg';
-import LinkedinIcon from '../../../public/linkedin-icon.svg';
-import Link from 'next/link';
-import Image from 'next/image';
+import { ArrowUpRightIcon, CheckIcon } from '@heroicons/react/24/solid';
 import { contactSchema } from '@/lib/contactSchema';
+import { SOCIAL_LINKS } from '@/lib/siteConfig';
+import SectionTitle from './SectionTitle';
 
 const FALLBACK_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_FALLBACK_EMAIL || 'dhia.bejaoui.db@gmail.com';
+
+const inputClasses =
+  'w-full rounded-[3px] border-2 border-ink bg-paper px-3.5 py-3 text-base text-ink placeholder:text-muted focus:border-cobalt aria-[invalid=true]:bg-shade';
+
+const Caution = () => (
+  <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true">
+    <path d="M12 2 23 21H1Z" fill="#FFD500" stroke="#101216" strokeWidth="1.8" strokeLinejoin="round" />
+    <path d="M12 9v5m0 3v.4" stroke="#101216" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
+
+// forwardRef so react-hook-form can focus the first invalid field.
+const Field = forwardRef(function Field({ id, label, error, as: Control = 'input', ...props }, ref) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-bold">
+        {label}
+      </label>
+      <Control
+        id={id}
+        ref={ref}
+        className={`${inputClasses} ${Control === 'textarea' ? 'resize-y' : ''}`}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
+        {...props}
+      />
+      {error && (
+        <p id={`${id}-error`} className="mt-2 flex items-start gap-2 text-sm font-semibold">
+          <Caution />
+          {error.message}
+        </p>
+      )}
+    </div>
+  );
+});
 
 const EmailSection = () => {
   const [submitState, setSubmitState] = useState('idle'); // 'idle' | 'success' | 'error'
@@ -46,125 +79,103 @@ const EmailSection = () => {
     }
   };
 
-  const inputClasses =
-    'w-full rounded-md border border-line bg-ink/60 px-3.5 py-2.5 text-sm text-text placeholder-faint transition-colors focus:border-teal focus:outline-none';
-  const errorClasses = 'mt-1.5 text-xs text-red-400';
-
   return (
-    <section id="contact" className="scroll-mt-24 border-t border-line py-20 lg:py-28">
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* Left */}
-        <div>
-          <p className="eyebrow mb-4">
-            <span className="text-teal">{'//'}</span> contact
-          </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-text sm:text-4xl">
-            Let&apos;s build something that lasts.
-          </h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
-            I&apos;m open to new roles and freelance work. Send a note about what you&apos;re
-            building and I&apos;ll reply, the inbox is always open.
-          </p>
+    <section id="contact" className="on-cobalt scroll-mt-16 bg-cobalt py-20 text-paper lg:py-28">
+      <div className="wrap">
+        <SectionTitle n={5} tone="border-paper">
+          Let&apos;s build something that lasts.
+        </SectionTitle>
 
-          <div className="mt-8 flex items-center gap-2 rounded-full border border-teal-dim bg-teal/10 px-4 py-2 font-mono text-xs text-teal w-fit">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal animate-pulse-dot" />
-            available for work
+        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+          <div>
+            <p className="max-w-[40ch] text-xl leading-relaxed">
+              I&apos;m open to new roles and freelance work. Send a note about what you&apos;re
+              building and I&apos;ll reply, the inbox is always open.
+            </p>
+            <ul className="mt-8 border-t border-paper">
+              {[
+                ['GitHub', SOCIAL_LINKS.github],
+                ['LinkedIn', SOCIAL_LINKS.linkedin],
+              ].map(([name, url]) => (
+                <li key={name} className="border-b border-paper">
+                  <a href={url} target="_blank" rel="noopener" className="flex items-center justify-between py-4 text-lg font-bold hover:underline">
+                    {name}
+                    <ArrowUpRightIcon className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="mt-8 flex items-center gap-3">
-            <Link
-              href="https://github.com/dhiabj"
-              target="_blank"
-              aria-label="GitHub"
-              className="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-panel-2 transition-colors hover:border-teal">
-              <Image src={GithubIcon} alt="" className="h-5 w-5" />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/dhia-bejaoui-147b98200/"
-              target="_blank"
-              aria-label="LinkedIn"
-              className="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-panel-2 transition-colors hover:border-teal">
-              <Image src={LinkedinIcon} alt="" className="h-5 w-5" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Right: form */}
-        <div className="rounded-xl border border-line bg-panel p-6 lg:p-8">
-          {submitState === 'success' ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 py-12 text-center">
-              <div className="flex items-center gap-2 rounded-full border border-teal-dim bg-teal/10 px-4 py-2 font-mono text-xs text-teal">
-                <CheckIcon className="h-3.5 w-3.5 text-teal" />
-                message sent
-              </div>
-              <p className="max-w-xs text-sm text-muted">
-                Thanks for reaching out, I&apos;ll get back to you soon.
+          {/* The reply card at the back of the manual */}
+          <div className="on-paper rounded-[3px] bg-paper text-ink">
+            <div className="flex items-center gap-3 border-b-2 border-dashed border-ink px-6 py-4 sm:px-9">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <path d="M8.5 8 21 18M8.5 16 21 6" />
+              </svg>
+              <p className="text-lg font-extrabold" style={{ fontVariationSettings: "'wdth' 112" }}>
+                Reply card
               </p>
             </div>
-          ) : (
-            <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)} noValidate>
-              <div>
-                <label
-                  htmlFor="email"
-                  className="mb-2 block font-mono text-xs uppercase tracking-label text-faint">
-                  your email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  className={inputClasses}
-                  placeholder="you@company.com"
-                  {...register('email')}
-                />
-                {errors.email && <p className={errorClasses}>{errors.email.message}</p>}
-              </div>
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="mb-2 block font-mono text-xs uppercase tracking-label text-faint">
-                  subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  className={inputClasses}
-                  placeholder="What's this about?"
-                  {...register('subject')}
-                />
-                {errors.subject && <p className={errorClasses}>{errors.subject.message}</p>}
-              </div>
-              <div>
-                <label
-                  htmlFor="message"
-                  className="mb-2 block font-mono text-xs uppercase tracking-label text-faint">
-                  message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  className={`${inputClasses} resize-none`}
-                  placeholder="Tell me about the project…"
-                  {...register('message')}
-                />
-                {errors.message && <p className={errorClasses}>{errors.message.message}</p>}
-              </div>
-              {submitState === 'error' && (
-                <p className="text-xs text-red-400">
-                  Something went wrong, please email me directly at{' '}
-                  <a href={`mailto:${FALLBACK_EMAIL}`} className="text-teal underline">
-                    {FALLBACK_EMAIL}
-                  </a>
-                  .
-                </p>
+
+            <div className="p-6 sm:p-9">
+              {submitState === 'success' ? (
+                <div className="flex min-h-[24rem] flex-col items-start justify-center gap-4" role="status">
+                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-cobalt text-paper">
+                    <CheckIcon className="h-10 w-10" aria-hidden="true" />
+                  </span>
+                  <p className="head">Message sent</p>
+                  <p className="text-lg">Thanks for reaching out, I&apos;ll get back to you soon.</p>
+                </div>
+              ) : (
+                <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)} noValidate>
+                  <Field
+                    id="email"
+                    label="Your email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                    error={errors.email}
+                    {...register('email')}
+                  />
+                  <Field
+                    id="subject"
+                    label="Subject"
+                    type="text"
+                    placeholder="What is this about?"
+                    error={errors.subject}
+                    {...register('subject')}
+                  />
+                  <Field
+                    id="message"
+                    label="Message"
+                    as="textarea"
+                    rows={5}
+                    placeholder="Tell me about the role or the project"
+                    error={errors.message}
+                    {...register('message')}
+                  />
+                  {submitState === 'error' && (
+                    <p className="flex items-start gap-2 text-sm font-semibold" role="alert">
+                      <Caution />
+                      <span>
+                        The message did not send. Please email me directly at{' '}
+                        <a href={`mailto:${FALLBACK_EMAIL}`} className="break-all text-cobalt underline">
+                          {FALLBACK_EMAIL}
+                        </a>
+                        .
+                      </span>
+                    </p>
+                  )}
+                  <button type="submit" disabled={isSubmitting} className="btn btn-cobalt mt-1 w-full">
+                    {isSubmitting ? 'Sending…' : 'Send message'}
+                  </button>
+                </form>
               )}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="rounded-md bg-amber px-5 py-3 font-mono text-sm font-medium text-ink transition-colors hover:bg-amber/90 disabled:cursor-not-allowed disabled:opacity-60">
-                {isSubmitting ? 'sending…' : 'send message →'}
-              </button>
-            </form>
-          )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,26 +1,28 @@
 import './globals.css';
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Archivo, Noto_Kufi_Arabic } from 'next/font/google';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/siteConfig';
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ['latin'],
+  axes: ['wdth'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
+const kufi = Noto_Kufi_Arabic({
+  subsets: ['arabic'],
+  variable: '--font-arabic',
   display: 'swap',
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+const DIRECTION_CONTRACT = `<!--
+THESIS: Dhia documented like a dependable product, in plain language; refuses the dark terminal portfolio.
+OWN-WORLD: 1970s consumer manual: white pages, black ink, cobalt cover, yellow only for callouts and cautions, flat exploded drawing, numbered balloons, index tabs, ruled spec tables, wide Archivo.
+STORY: meet the product, watch it come apart, see what happens when it breaks, compare figures, pick a function, register.
+FIRST VIEWPORT: index tabs; cobalt cover with the name huge, one line, See the work and Download CV; right, Sarrafli drawn as six labelled layers.
+FORM: owner's manual, assigned candidate 7 of 7, seed 36f2760a; user returned to it after a riso build.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`;
 
 export const metadata = {
   title: {
@@ -29,24 +31,21 @@ export const metadata = {
   },
   description: SITE_DESCRIPTION,
   metadataBase: new URL(SITE_URL),
+  themeColor: '#1B3FD6',
   keywords: [
     'Next.js',
     'React.js',
     'JavaScript',
     'TypeScript',
-    'JAVA',
     'HTML5',
     'CSS3',
-    'SASS',
     'PHP',
     'SQL',
     'Symfony',
     'Redux',
     'React Native',
     'Tailwind CSS',
-    'Angular',
     'Firebase',
-    'Spring Boot',
     'MongoDB',
     'Express.js',
     'Node.js',
@@ -93,7 +92,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} font-sans`}>
+        className={`${archivo.variable} ${kufi.variable} font-sans`}>
+        <div hidden dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }} />
         {children}
       </body>
     </html>

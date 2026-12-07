@@ -1,217 +1,249 @@
 ---
 name: Dhia Bejaoui Portfolio
-description: A dark, monospace-accented "instrument console" system for a fullstack/systems engineer's portfolio.
+description: A 1970s consumer owner's manual that documents a fullstack and systems engineer like a dependable product.
 colors:
-  ink: "#0E1116"
-  panel: "#151A21"
-  panel-2: "#1B222B"
-  line: "#26303B"
-  line-soft: "#1E2732"
-  text: "#E6EAEF"
-  muted: "#8A97A6"
-  faint: "#78848F"
-  amber: "#E8A13A"
-  amber-dim: "#8A6425"
-  teal: "#3AA6A0"
-  teal-dim: "#245F5B"
-  error: "#F87171"
+  paper: "#FFFFFF"
+  shade: "#EDF0F4"
+  ink: "#101216"
+  muted: "#4A5263"
+  rule: "#C3CAD6"
+  cobalt: "#1B3FD6"
+  signal: "#FFD500"
 typography:
   display:
-    fontFamily: "Space Grotesk, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 700
-    lineHeight: "1.02"
-    letterSpacing: "-0.025em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(3.75rem, min(7.6vw, 13vh), 6rem)"
+    fontWeight: 800
+    lineHeight: 0.92
+    letterSpacing: "-0.03em"
+    fontVariation: "'wdth' 116"
+  numeral:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(6.5rem, 15vw, 13rem)"
+    fontWeight: 900
+    lineHeight: 0.74
+    fontVariation: "'wdth' 64"
   headline:
-    fontFamily: "Space Grotesk, system-ui, sans-serif"
-    fontSize: "1.875rem"
-    fontWeight: 700
-    letterSpacing: "-0.025em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 4.6vw, 4rem)"
+    fontWeight: 750
+    lineHeight: 1.02
+    letterSpacing: "-0.022em"
+    fontVariation: "'wdth' 112"
   title:
-    fontFamily: "Space Grotesk, system-ui, sans-serif"
-    fontSize: "1.5rem"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(1.6rem, 2.4vw, 2.125rem)"
     fontWeight: 700
-    letterSpacing: "-0.025em"
+    lineHeight: 1.1
+    letterSpacing: "-0.015em"
+    fontVariation: "'wdth' 110"
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: "1.625"
+    lineHeight: 1.625
   label:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "0.72rem"
-    fontWeight: 400
-    letterSpacing: "0.18em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
+    lineHeight: 1.43
 rounded:
-  sm: "4px"
-  md: "6px"
-  lg: "8px"
-  xl: "12px"
+  none: "0px"
+  sm: "3px"
+  tab: "8px"
   full: "9999px"
 spacing:
-  xs: "8px"
-  sm: "16px"
-  md: "24px"
-  lg: "32px"
-  xl: "48px"
-  section-y: "80px"
+  gutter: "20px"
+  gutter-sm: "32px"
+  gutter-lg: "48px"
+  row: "14px"
+  block: "48px"
+  section: "80px"
+  section-lg: "112px"
 components:
-  button-primary:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "12px 24px"
-  button-secondary:
-    backgroundColor: "{colors.panel-2}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.md}"
-    padding: "12px 24px"
-  chip:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.faint}"
+  button-paper:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.cobalt}"
     rounded: "{rounded.sm}"
-    padding: "2px 8px"
-  card:
-    backgroundColor: "{colors.panel}"
-    rounded: "{rounded.xl}"
-    padding: "24px"
-  input:
+    padding: "0 24px"
+    height: "52px"
+  button-paper-hover:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.md}"
-    padding: "10px 14px"
+    textColor: "{colors.paper}"
+  button-outline:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.sm}"
+    padding: "0 24px"
+    height: "52px"
+  button-outline-hover:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.cobalt}"
+  button-cobalt:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.sm}"
+    padding: "0 24px"
+    height: "52px"
+  button-cobalt-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+  input:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "12px 14px"
+  input-invalid:
+    backgroundColor: "{colors.shade}"
+  balloon:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    size: "28px"
+  index-tab:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tab}"
+    width: "52px"
+  index-tab-current:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
 ---
 
 # Design System: Dhia Bejaoui Portfolio
 
 ## Overview
 
-**Creative North Star: "The Live Systems Console"**
+**Creative North Star: "The Owner's Manual"**
 
-The site reads as a monitoring console for systems that are actually running, not a decorative resume. Its central device is the hero's status panel: a bordered instrument reading `online`, live status rows, and a "currently building" readout with animated feed bars, all rendered in monospace. That same console vocabulary repeats everywhere else at lower volume: section headers are prefixed like code comments (`// about`, `// selected work`, `// contact`), a faint engineering grid sits behind the whole page, and a teal pulse dot marks anything "live" (available-for-work badges, deployed project cards, the footer). There is deliberately no light mode; `color-scheme: dark` is a structural commitment, not a default left unset.
+The site documents a person the way a good 1970s consumer manual documents an appliance: in plain language, with a cover, numbered chapters, labelled figures, ruled tables and a reply card at the back. The tone is dependable and explanatory. It refuses the dark terminal portfolio.
 
-The palette runs almost entirely on three near-black neutrals (`ink` / `panel` / `panel-2`) separated by hairline borders rather than shadows, with exactly two signal colors doing all the semantic work: amber for "active, building, call to action" and teal for "healthy, live, links." Nothing else competes with them, there is no tertiary accent and no decorative gradient beyond one very low-opacity radial glow behind the hero.
-
-Typography carries three distinct jobs rather than a single hierarchy: Space Grotesk (`display`) is reserved for headings and nothing else, Inter (`body`) carries narrative prose, and JetBrains Mono is the console's own voice, used for eyebrows, buttons, nav, badges, form labels, and every readout value. That third font is doing as much identity work as the color system; a page with the headings and colors right but body copy set in the mono font, or CTAs set in Inter, would immediately read as off-model.
+Pages are white with black ink. Cobalt is the cover stock and fills whole bands edge to edge. Yellow points at things. Everything is printed flat: structure comes from rules, boxes and large numerals, and the one piece of depth is a flat-shaded exploded drawing. One variable family does all the work by changing width, from a condensed cut for numbers to a wide cut for headings.
 
 **Key Characteristics:**
-- Near-black, single-hue neutral stack (ink/panel/panel-2) with hairline borders, not shadows, as the primary depth device.
-- Exactly two signal colors (amber = active/CTA, teal = live/healthy), each with a dim variant for low-emphasis contexts (pills, badges).
-- Three-font system with strict role separation: Space Grotesk for headings only, Inter for narrative body copy, JetBrains Mono for every piece of interface chrome (labels, buttons, nav, badges, status text).
-- Monospace "code comment" motif (`//`) used as the recurring section-eyebrow device.
-- Flat by default; the one hero status panel is the system's single deliberate, non-repeated lift.
+- Light only. White paper, ink type, full-bleed cobalt and ink bands.
+- Numbered chapters, numbered figures, numbered balloons.
+- Ink rules and ruled tables as the organising device.
+- Flat: no shadows, no gradients, near-square corners.
+- Plain sentences in sentence case.
 
 ## Colors
 
-Almost monochrome by design: three near-black neutrals carry every surface, and only amber and teal are allowed to mean something.
+A printed palette: paper, ink and one cobalt spot colour, with a yellow marker held back for pointing.
 
 ### Primary
-- **Signal Amber** (`#E8A13A`): the "active" color. Owns primary CTAs (view work, send message), the logo mark's initials, the hero's headline emphasis word ("running"), and the "currently building" readout. Never used for more than one focal element per screen.
+- **Cover Cobalt** (cobalt): The cover and chapter 1, the contact chapter, primary buttons on paper, text links on paper, the filled part of each pictogram, focus rings, selection, caret and scrollbar.
 
 ### Secondary
-- **Live Teal** (`#3AA6A0`): the "healthy / live" color. Owns the pulse dot, "available for work" and "live" badges, links and their hover states, focus rings, and the `//` eyebrow marks. Where amber says "act on this," teal says "this is running and healthy."
+- **Callout Yellow** (signal): Numbered balloons, caution triangles, the drawing layer under discussion, the failed source, and the active troubleshooting row. Always carries ink on top.
 
 ### Neutral
-- **Ink** (`#0E1116`): base page background; also reused as a slightly-transparent recessed fill inside cards (form inputs, skill chips) via `bg-ink/50` / `bg-ink/60`.
-- **Panel** (`#151A21`): the standard raised-surface background for cards (hero status panel, spec-sheet panel, project cards, contact form panel).
-- **Panel Secondary** (`#1B222B`): one step brighter than Panel; used for header bars inside panels (spec-sheet header, panel headers) and for button/icon surfaces that need to read as slightly more raised than a card body (secondary buttons, social icon buttons, mobile menu button).
-- **Text** (`#E6EAEF`): primary reading color for headings and emphasized inline text.
-- **Muted** (`#8A97A6`): secondary text; body paragraphs, nav link default state, descriptions.
-- **Faint** (`#78848F`): tertiary text; captions, eyebrow labels, index numbers, chip text, timestamps.
-- **Line** (`#26303B`): the system's one hairline border color; used on virtually every card, panel, input, and divider.
-- **Line Soft** (`#1E2732`): a quieter divider variant for internal separators (the spec-sheet's `divide-y`) and the page's background grid lines.
-- **Error** (`#F87171`, Tailwind's default `red-400`): the only color outside the custom palette, reserved strictly for form validation and submit-error text. Never used decoratively.
+- **Page White** (paper): Page ground, reply card, tables set on cobalt, and all type on cobalt or ink.
+- **Press Black** (ink): Body type, 2px structural rules, the back cover, the current index tab, and the hover fill of solid buttons.
+- **Table Tint** (shade): Table head, alternate specification rows, the mount around screenshots, invalid fields.
+- **Pencil Grey** (muted): Placeholders and the running title in the header.
+- **Hairline Blue-Grey** (rule): 1px dividers between table and list rows.
 
 ### Named Rules
-**The Two-Signal Rule.** Only amber and teal are allowed to carry meaning. Amber means "act now or this is actively being built." Teal means "this is live and healthy." A third accent color anywhere in the system breaks the console's legibility.
+**The Pointing Yellow Rule.** Yellow marks the thing being referred to or warned about. It is never a decorative fill, a section ground or a button.
 
-**The Border-Not-Shadow Rule.** Depth between ink → panel → panel-2 is expressed through a one-step brightness increase plus a `line` hairline border, never a shadow. See Elevation & Depth for the single exception.
+**The Spot Colour Rule.** Cobalt is a flat spot ink: a whole band or a single functional mark. Its only tints are the pale plate sides inside the exploded drawing. On a cobalt band, type, rules and focus rings switch to white.
 
 ## Typography
 
-**Display Font:** Space Grotesk (with system-ui, sans-serif fallback)
-**Body Font:** Inter (with system-ui, sans-serif fallback)
-**Label/Mono Font:** JetBrains Mono (with ui-monospace, monospace fallback)
+**Display Font:** Archivo variable, width axis (with system-ui, sans-serif)
+**Body Font:** Archivo (same family)
+**Arabic script:** Noto Kufi Arabic, only for Arabic text, marked `lang="ar"` and `dir="rtl"`.
 
-**Character:** Space Grotesk's slightly geometric, confident weight carries every heading; Inter stays completely out of the way for reading paragraphs; JetBrains Mono is the system's actual personality, it is what makes the site feel like an instrument rather than a brochure.
+**Character:** A single grotesque that changes width to change job. Wide and heavy reads like a product nameplate; condensed and black reads like a chapter number.
 
 ### Hierarchy
-- **Display** (700, 3rem mobile → 3.75rem `sm` → 4.5rem `lg`, line-height 1.02, tracking -0.025em): the hero H1 only. One instance on the page.
-- **Headline** (700, 1.875rem → 2.25rem `sm`, tracking -0.025em): section H2s ("An engineer who thinks in systems...", "Systems currently in production.", "Let's build something that lasts.").
-- **Title** (700, 1.5rem, tracking -0.025em): project card H3s (project titles), and semibold at the same family for the hero's "currently building" project name.
-- **Body** (400, 1.125rem, line-height 1.625, color `muted`): narrative paragraphs in About and the contact section's lead-in. A denser body variant (400, 0.875rem, line-height 1.625, color `muted`) carries project card descriptions.
-- **Label** (400, 0.72rem, uppercase, tracking 0.18em, color `faint`): the `.eyebrow` utility; every section's `// label` header and the "building" readout tag.
-- **Interface/mono** (400–500, 0.75–0.875rem, JetBrains Mono, not uppercase): the fourth, unlisted-but-load-bearing role. Covers nav links, all button labels, status-panel key/value rows, skill chips, form field labels (paired with letter-spacing 0.18em, so form labels actually borrow the Label role's tracking at a smaller mono size), and the footer. Buttons use weight 500; everything else in this role uses 400.
+- **Display** (800, wdth 116): The name on the cover.
+- **Numeral** (900, wdth 64): Chapter numbers set at poster size beside the chapter title. The same cut, small, numbers the index tabs and contents menu.
+- **Headline** (750, wdth 112): Chapter titles, the back-cover name, the sent confirmation. Chapter titles hold to about 20ch.
+- **Title** (700, wdth 110): Steps, figure names, service names, table headings, the cover promise.
+- **Body** (400, 1.125rem, 1.625): Explanations, held to 40 to 62ch. Dense records (project descriptions, tables) drop to 1rem or 0.875rem.
+- **Label** (700, 0.875rem): Field labels, key terms, figure numbers (800). Sentence case, normal tracking.
 
 ### Named Rules
-**The One Display Rule.** Space Grotesk display-weight type appears exactly once per page, in the hero H1. Section headlines and card titles use the same family but never the largest size; nothing should out-shout the hero's opening line.
+**The Wide Words, Narrow Numbers Rule.** Headings use the wide cut; chapter numbers use the condensed cut. Running text stays at normal width.
+
+Headings balance their lines, tables use tabular figures, and underlines sit at 0.22em offset and 1.5px thick.
 
 ## Layout
 
-Single-column, single-page composition (`src/app/page.js`): Navbar (fixed) → Hero → About → Projects → Contact → Footer, inside one `container mx-auto px-6 lg:px-12` wrapper. There is no grid of pages, only vertical scroll through five sections plus a fixed nav.
+A centred page of 1320px maximum with gutters of 20px, 32px from 640px and 48px from 1024px. Chapters are padded 80px top and bottom, 112px from 1024px. Each chapter opens the same way: a large numeral and title, bottom-aligned, closed by a 2px rule.
 
-Section rhythm is generous and consistent: `py-20` (80px) on mobile, `py-28` (112px) at `lg`, on every major section (About, Projects, Contact). Two-column content within a section (Hero's thesis + status panel, About's narrative + spec sheet, Contact's pitch + form) uses `grid gap-12 lg:gap-16` (48px → 64px), collapsing to a single stacked column below `lg`. The project list stacks vertically with `gap-6 lg:gap-8` (24px → 32px) between cards regardless of viewport; project cards themselves switch from stacked (image over content) to a `42%/58%` image/content split via `md:grid-cols-[minmax(0,42%)_1fr]`.
+Content is laid out like a document: project figures one per row, from 1024px with the figure at seven twelfths and its details beside it (48px column gap, 96px between rows), full-width ruled rows, and two-column definition tables with a fixed term column. Chapter grounds alternate to mark parts of the manual: cobalt for the cover and chapter 1, white for the reference chapters, cobalt for contact, ink for the back cover.
 
-Card interiors use two padding tiers: `p-6 lg:p-8` (24px → 32px) for primary panels (project cards, contact form), `p-5` (20px) for the About credential blocks and spec-sheet rows.
-
-The fixed navbar (`h`-implicit via `py-3`, `px-6 lg:px-12`) sits above a `backdrop-blur-md` translucent ink background (`bg-ink/85`) with a `border-b border-line` seam; page content compensates with `pt-14` on the content wrapper plus `scroll-mt-24` on every anchor target so fixed-nav anchor jumps land below the bar.
+A 64px sticky header carries a 2px ink underline. From 1024px, index tabs sit fixed on the right page edge, and the cover splits into two near-equal columns with the figure pinned while the text scrolls past it. Below 1024px, the tabs become a Contents menu, the figure pins under the header at 30svh, and its printed labels move into a two-column key.
 
 ## Elevation & Depth
 
-Flat by default. Every surface transition (ink → panel → panel-2) is carried by a one-step brightness increase plus a `line` hairline border, not a shadow; the About spec-sheet and credential cards, the navbar, the project cards, and the contact form all sit at zero elevation. There is exactly one deliberate exception: the hero's signature status panel carries a soft ambient drop shadow to separate it as the page's single hero object. That shadow is not a reusable elevation token, it exists once, for one component, on purpose.
+Flat. There are no box shadows. Layering is shown by 2px ink borders, 1px hairlines, a shade mount around screenshots, and solid ground changes. Overlap occurs only where something is pinned (header, tabs, figure), and each pinned surface has an opaque fill.
 
-### Shadow Vocabulary
-- **Hero Panel Lift** (`box-shadow: 0 20px 60px -30px rgba(0,0,0,0.9)`): used once, on the hero status panel only. A large, very soft, dark ambient shadow with no color tint, negative spread pulling it in tight; it reads as separation, not as a floating card.
+The exploded drawing is the exception that proves it: its depth is drawn, as isometric plates with two flat side tints and ink outlines, never lit or blurred.
 
 ### Named Rules
-**The Flat-By-Default, One-Exception Rule.** Nothing else on the page may take a shadow. If a future component needs to feel elevated, reach for a brighter panel tone and a `line` border first; the hero shadow is spent on the hero.
+**The Printed Page Rule.** If an effect could not be printed in flat inks, it does not belong.
 
 ## Shapes
 
-No sharp corners and no fully round rectangles; the system sits deliberately in the middle of Tailwind's radius scale. Small inline elements (skill chips, the "DB" logo mark) use the tightest radius (4px); buttons and form inputs use a slightly softer 6px so they read as controls, not tags; primary panels and cards round further to 12px, the system's "this is a container" signal; only true pills (status badges, pulse dots, the "available" nav indicator) go fully round. Borders are always 1px, always `line` (or `line-soft` for quieter internal dividers), never a gradient or double border. No clipping, masking, or non-rectangular silhouettes anywhere in the system.
+Near-square. Buttons, fields, the reply card and table boxes take a 3px corner. Screenshot mounts are fully square. Index tabs round only their outer (left) corners at 8px and drop the right border so they read as cut into the page edge. Circles are reserved for balloons and the sent-confirmation mark.
+
+Line weight carries hierarchy: 2px for structure and controls, 1px for rows. Dashed lines mean paper behaviour or assembly: the reply card's tear-off perforation and the drawing's alignment guides.
 
 ## Components
 
 ### Buttons
-- **Shape:** 6px radius (`rounded-md`) on every button, no exceptions.
-- **Primary** (view work, send message): amber fill, ink text, mono font-medium, `px-6 py-3` (main CTA) or `px-5 py-3` (form submit) or `px-4 py-2` (project card "visit"). Hover: amber at 90% opacity, no other change.
-- **Secondary / Ghost** (download cv, project "source" link, hamburger toggle): `panel-2` background (or transparent for the hamburger), `line` border, `text` or `muted` label. Hover swaps the border and label color to `teal`, never a fill change, keeping secondary actions visibly quieter than primary ones.
-- **Disabled** (form submit while sending): `disabled:opacity-60 disabled:cursor-not-allowed`, label swaps to a present-tense "sending…".
+Solid, rectangular, bold, quiet in motion.
+- **Shape:** 3px corners, 2px border, minimum height 52px, 24px side padding, 1rem bold.
+- **Paper:** The main action on cobalt. Hovers to ink fill with white text.
+- **Outline:** The second action on cobalt, white border. Hovers to white fill with cobalt text.
+- **Cobalt:** The action on white. Hovers to ink.
+- **Disabled / busy:** 60% opacity with a progress cursor; the label says what is happening.
+- **Focus:** 3px outline at 3px offset, cobalt on paper, white on cobalt or ink.
 
-### Chips
-- **Style:** `ink/50` background, `line` border, `faint` mono text at 11-12px, 4px radius, `px-2` to `px-2.5` by `py-0.5` to `py-1`. Used for skill tags in both the About spec sheet and project cards.
-- **State:** spec-sheet chips get a hover treatment (`hover:border-amber hover:text-amber`) since that panel is itself explorable; project-card chips are static, read-only metadata.
+### Balloons
+The manual's reference mark: a yellow disc with a 2px ink ring and an extra-bold ink number, 24 to 32px. A balloon on a figure always has a matching entry in a key or list.
 
-### Cards / Containers
-- **Corner Style:** 12px (`rounded-xl`) for primary panels (hero status panel, spec-sheet, project cards, contact form); 8px (`rounded-lg`) for the smaller About credential blocks.
-- **Background:** `panel`, with a `panel-2` header bar where the card has an internal title row (spec-sheet, hero panel).
-- **Shadow Strategy:** none, except the hero panel (see Elevation & Depth).
-- **Border:** always `line`, 1px, full perimeter.
-- **Internal Padding:** 24px mobile / 32px `lg` for primary cards; 20px for the smaller credential blocks.
+### Figures
+A screenshot at 16:10, cropped from the top, inside a 1px ink frame, on a shade mount with a 2px ink border. Balloons sit on the image, the key sits beneath, then a "Fig. N" number on the same baseline as the title over a 2px rule, a short description, and a ruled term and value list. Figures are numbered in one sequence across the page and are cited by number elsewhere.
+
+### Tables and Specification Lists
+A 2px ink rule on top, 1px hairlines between rows, bold term in the first column, about 14px row padding. Long inventories stripe alternate rows in shade and join items with commas. A boxed table (2px ink border, shade head) is used for troubleshooting; its active row fills yellow.
 
 ### Inputs / Fields
-- **Style:** `ink/60` background, `line` border, 6px radius, `text-sm` Inter, `faint` placeholder text, `px-3.5 py-2.5`.
-- **Focus:** border shifts to `teal`, no ring or glow, `focus:outline-none` (the browser default outline is intentionally suppressed here since the border-color shift is the focus signal for form fields specifically; interactive elements elsewhere in the system keep the global `focus-visible` teal outline).
-- **Error:** field itself does not change color on error; a `text-xs text-error` (`red-400`) message appears below the field instead.
+- **Style:** White fill, 2px ink border, 3px corners, bold label above, grey placeholder.
+- **Focus:** Border turns cobalt, plus the global focus outline.
+- **Error:** Shade fill, with a message under the field led by a yellow caution triangle.
 
 ### Navigation
-- Fixed, translucent (`bg-ink/85`, `backdrop-blur-md`), `line` bottom border. Links are mono `text-sm`, `muted` default, `text` on hover, each prefixed with a teal `//` that brightens from 60% to 100% opacity on hover (mirrors the section-eyebrow device). A teal pill badge ("available", with pulse dot) sits at the end of the desktop link list. Mobile collapses to a hamburger toggling a full-width `MenuOverlay` with the same `//`-prefixed links stacked vertically.
+A white header with the name in the wide cut, a hairline-divided running title (from 1280px), and from 1024px the five section links as plain text with a 3px cobalt underline on the current one, then the cobalt CV button. Index tabs carry a condensed number and a vertical title; the current tab is inked and pulled fully out, others sit 8px tucked and slide out on hover. On small screens, a bordered Contents button opens a ruled list with cobalt numbers.
 
-### Status Panel (signature component)
-The hero's console readout: a `panel` card with a `panel-2` header row showing a path-style label (`~/dhia · status`) and a teal "online" indicator with a pulsing dot. Body rows are mono key/value pairs (`role`, `based`, `langs`, `focus`) at fixed-width keys. A nested `ink/60` sub-panel below shows the "currently building" project with five animated feed bars (staggered `scaleY` pulse) standing in for live activity. This component is the one place the whole design language (mono voice, teal-live signal, hairline borders, the one permitted shadow) appears together, and it is the template for how any future "live status" surface on the site should be built.
+### Reply Card
+The contact form as a tear-off card: white on the cobalt band, a scissors drawing and title above a 2px dashed line, fields below.
+
+### Pictograms
+Drawn on a 56 unit grid with a 2.5 unit ink stroke, round joins, and exactly one part filled cobalt. Small utility arrows, menu, close and check marks are solid Heroicons.
+
+### Exploded Drawing
+Six isometric plates that move only vertically, joined by dashed guides, each with a leader line, balloon and two-line label. The plate under discussion fills yellow, with darker yellow sides. Plate sides at rest use two pale cobalt tints local to the drawing. Separation eases over 0.8s with `cubic-bezier(0.16, 1, 0.3, 1)`. Motion explains a mechanism (coming apart, retrying, an alert arriving); reduced-motion preference collapses it.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep JetBrains Mono for every piece of interface chrome (nav, buttons, labels, badges, status text); it's as much the identity as the color palette.
-- **Do** use the `//` eyebrow device for any new section header, prefixed in `teal`.
-- **Do** use amber for exactly one focal action or state per screen; if two things both feel like they need amber, one of them is wrong.
-- **Do** build new elevated surfaces with a brighter neutral tone + `line` border before reaching for a shadow.
-- **Do** keep border radius scaled to role: 4px for tags, 6px for controls, 8-12px for containers, full for pills/dots.
+- **Do** open each chapter with its numeral, title and 2px rule, and keep the number matched to its index tab.
+- **Do** present facts as ruled tables or term and value lists.
+- **Do** number figures in one sequence and cite them by number.
+- **Do** keep yellow to balloons, cautions and the item being referred to.
+- **Do** switch type, rules and focus rings to white on cobalt, and restore cobalt focus on white cards inside it.
+- **Do** write in plain sentences, and say when a drawing is an illustration and not a live feed.
 
 ### Don't:
-- **Don't** introduce a third signal color; amber and teal already cover the system's entire semantic range.
-- **Don't** add a second shadow anywhere; the hero status panel's shadow is spent, it does not establish a reusable elevation level.
-- **Don't** set body prose in JetBrains Mono, or interface chrome (buttons, nav, labels) in Inter; the role split between the two is deliberate and load-bearing.
-- **Don't** introduce a light mode or make `color-scheme` conditional; darkness is a structural commitment (`:root { color-scheme: dark }`), not a default left unset.
-- **Don't** use `error` (`red-400`) for anything besides form validation/error messaging.
+- **Don't** add a dark mode or terminal styling.
+- **Don't** add box shadows, gradients, glows or blur.
+- **Don't** use yellow as a button, band or ornament.
+- **Don't** introduce a second Latin typeface or a monospace face.
+- **Don't** set small tracked uppercase kickers above headings.
+- **Don't** round cards or buttons beyond 3px.

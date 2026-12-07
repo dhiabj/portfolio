@@ -1,19 +1,37 @@
 import React from 'react';
+import { SOCIAL_LINKS } from '@/lib/siteConfig';
 
+// Back cover.
 const Footer = () => {
   return (
-    <footer className="border-t border-line">
-      <div className="container mx-auto flex flex-col items-start justify-between gap-3 px-6 py-8 font-mono text-xs text-faint sm:flex-row sm:items-center lg:px-12">
-        <span className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded border border-line bg-panel-2 text-[10px] font-semibold text-amber">
-            DB
-          </span>
-          dhia bejaoui · fullstack engineer
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-teal animate-pulse-dot" />
-          built &amp; deployed by dhia · © {new Date().getFullYear()}
-        </span>
+    <footer className="on-cobalt bg-ink text-paper">
+      <div className="wrap py-14">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-b border-paper pb-10">
+          <p className="head">Dhia Bejaoui</p>
+          <ul className="flex gap-8 text-base font-bold">
+            {[
+              ['GitHub', SOCIAL_LINKS.github],
+              ['LinkedIn', SOCIAL_LINKS.linkedin],
+              ['CV', '/resume.pdf'],
+            ].map(([name, url]) => (
+              <li key={name}>
+                <a href={url} target="_blank" rel="noopener" className="underline">
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-sm">
+          <p>
+            Fullstack and systems engineer, Bizerte, Tunisia{' '}
+            <span lang="ar" dir="rtl" className="font-arabic">
+              بنزرت
+            </span>
+          </p>
+          <p>Speaks English, French and Arabic.</p>
+          <p>Built and deployed by Dhia, © {new Date().getFullYear()}</p>
+        </div>
       </div>
     </footer>
   );

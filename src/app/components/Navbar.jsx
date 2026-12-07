@@ -1,67 +1,110 @@
 'use client';
-import Link from 'next/link';
 import React, { useState } from 'react';
-import NavLink from './NavLink';
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/solid';
-import MenuOverlay from './MenuOverlay';
+import Link from 'next/link';
+import { Bars2Icon, XMarkIcon } from '@heroicons/react/24/solid';
+import useCurrentBlock from './useCurrentBlock';
 
-const navLinks = [
-  { title: 'about', path: '#about' },
-  { title: 'work', path: '#projects' },
-  { title: 'contact', path: '#contact' },
+const SECTIONS = [
+  { n: 1, title: 'How it works', id: 'how' },
+  { n: 2, title: 'Work', id: 'projects' },
+  { n: 3, title: 'Services', id: 'services' },
+  { n: 4, title: 'About', id: 'about' },
+  { n: 5, title: 'Contact', id: 'contact' },
 ];
 
+const sectionNodes = () => SECTIONS.map(({ id }) => document.getElementById(id));
+
 const Navbar = () => {
-  const [navbarOpen, setNavbarOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  // The open section's tab is inked.
+  const current = SECTIONS[useCurrentBlock(sectionNodes, 0.4)]?.id;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-20 border-b border-line bg-ink/85 backdrop-blur-md">
-      <div className="container mx-auto flex flex-wrap items-center justify-between px-6 py-3 lg:px-12">
-        <Link
-          href="/#"
-          className="group flex items-center gap-2.5 font-mono text-sm">
-          <span className="flex h-7 w-7 items-center justify-center rounded border border-line bg-panel-2 text-xs font-semibold text-amber">
-            DB
+    <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper">
+      <nav className="wrap flex h-[calc(var(--header)-2px)] items-stretch justify-between gap-4" aria-label="Contents">
+        <Link href="/#" className="flex items-center gap-3 whitespace-nowrap">
+          <span className="text-lg font-extrabold tracking-tight" style={{ fontVariationSettings: "'wdth' 112" }}>
+            Dhia Bejaoui
           </span>
-          <span className="text-text">
-            dhia
-            <span className="text-faint">.bejaoui</span>
-          </span>
+          <span className="hidden border-l border-rule pl-3 text-sm text-muted xl:inline">Owner&apos;s manual</span>
         </Link>
 
-        <div className="block md:hidden">
-          <button
-            aria-label={navbarOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setNavbarOpen((v) => !v)}
-            className="flex items-center rounded border border-line bg-panel-2 px-2.5 py-2 text-muted transition-colors hover:text-text">
-            {navbarOpen ? (
-              <XMarkIcon className="h-5 w-5" />
-            ) : (
-              <Bars3Icon className="h-5 w-5" />
-            )}
-          </button>
+        <div className="ml-auto hidden items-stretch gap-4 lg:flex">
+          <ul className="flex items-stretch">
+            {SECTIONS.map(({ title, id }) => {
+              const isOpen = current === id;
+              return (
+                <li key={id} className="flex">
+                  <a
+                    href={`#${id}`}
+                    aria-current={isOpen ? 'location' : undefined}
+                    className={`flex items-center whitespace-nowrap border-y-[3px] border-t-transparent px-3 text-sm font-semibold transition-colors ${isOpen ? 'border-b-cobalt text-cobalt' : 'border-b-transparent hover:border-b-ink'}`}>
+                    {title}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener"
+            className="btn btn-cobalt my-auto !min-h-[2.5rem] whitespace-nowrap !px-4 !text-sm">
+            Download CV
+          </a>
         </div>
 
-        <div className="hidden md:block" id="navbar">
-          <ul className="flex items-center gap-8">
-            {navLinks.map((link, index) => (
-              <li key={index}>
-                <NavLink href={link.path} title={link.title} />
+        {/* Thumb tabs on the page edge; the open one is inked and pulled out. */}
+        <ul className="fixed right-0 top-[4.5rem] hidden flex-col lg:flex">
+          {SECTIONS.map(({ n, title, id }) => {
+            const isOpen = current === id;
+            return (
+              <li key={id} className="-mt-0.5 first:mt-0">
+                <a
+                  href={`#${id}`}
+                  aria-current={isOpen ? 'location' : undefined}
+                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/5))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-transform duration-200 ${isOpen ? 'translate-x-0 bg-ink text-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
+                  <span className="text-[length:min(1.5rem,3.4svh)] font-black leading-none" style={{ fontVariationSettings: "'wdth' 64" }}>
+                    {n}
+                  </span>
+                  <span className="whitespace-nowrap text-[length:min(0.75rem,1.7svh)] font-bold [writing-mode:vertical-rl]">{title}</span>
+                </a>
               </li>
-            ))}
-            <li>
-              <span className="flex items-center gap-2 rounded-full border border-teal-dim bg-teal/10 px-3 py-1 font-mono text-xs text-teal">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal animate-pulse-dot" />
-                available
-              </span>
+            );
+          })}
+        </ul>
+
+        <button
+          type="button"
+          aria-expanded={menu}
+          aria-controls="contents-menu"
+          onClick={() => setMenu((v) => !v)}
+          className="my-auto flex h-11 items-center gap-2 rounded-[3px] border-2 border-ink px-3 text-sm font-bold lg:hidden">
+          {menu ? <XMarkIcon className="h-5 w-5" aria-hidden="true" /> : <Bars2Icon className="h-5 w-5" aria-hidden="true" />}
+          Contents
+        </button>
+      </nav>
+
+      {menu && (
+        <ul id="contents-menu" className="wrap border-t-2 border-ink pb-3 lg:hidden">
+          {SECTIONS.map(({ n, title, id }) => (
+            <li key={id} className="border-b border-rule">
+              <a href={`#${id}`} onClick={() => setMenu(false)} className="flex items-baseline gap-4 py-3 text-lg font-bold">
+                <span className="w-5 text-2xl font-black text-cobalt" style={{ fontVariationSettings: "'wdth' 64" }}>
+                  {n}
+                </span>
+                {title}
+              </a>
             </li>
-          </ul>
-        </div>
-      </div>
-      {navbarOpen ? (
-        <MenuOverlay links={navLinks} onNavigate={() => setNavbarOpen(false)} />
-      ) : null}
-    </nav>
+          ))}
+          <li>
+            <a href="/resume.pdf" target="_blank" rel="noopener" className="block py-3 text-lg font-bold text-cobalt">
+              Download CV
+            </a>
+          </li>
+        </ul>
+      )}
+    </header>
   );
 };
 

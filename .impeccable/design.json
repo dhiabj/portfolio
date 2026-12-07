@@ -1,38 +1,33 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-21T00:00:00.000Z",
+  "generatedAt": "2026-12-07T00:00:00.000Z",
   "title": "Design System: Dhia Bejaoui Portfolio",
   "extensions": {
     "colorMeta": {
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(17.7% 0.011 260.6)", "tonalRamp": ["#080b10", "#26292f", "#44484e", "#656970", "#888c93", "#adb1b9", "#d3d8df", "#eaeff6"] },
-      "panel": { "role": "neutral", "displayName": "Panel", "canonical": "oklch(21.6% 0.016 256.8)", "tonalRamp": ["#070b12", "#242931", "#424850", "#636972", "#868d96", "#abb2bb", "#d1d8e2", "#e8eff9"] },
-      "panel-2": { "role": "neutral", "displayName": "Panel Secondary", "canonical": "oklch(24.9% 0.020 254.9)", "tonalRamp": ["#060c13", "#222933", "#414853", "#616a75", "#848d98", "#a9b2be", "#cfd8e5", "#e6effc"] },
-      "line": { "role": "neutral", "displayName": "Line", "canonical": "oklch(30.5% 0.024 251.1)", "tonalRamp": ["#040c15", "#202a35", "#3e4955", "#5f6a77", "#828e9b", "#a6b3c0", "#ccd9e7", "#e3f0ff"] },
-      "line-soft": { "role": "neutral", "displayName": "Line Soft", "canonical": "oklch(26.9% 0.024 253.7)", "tonalRamp": ["#050c15", "#212a35", "#3f4955", "#5f6a77", "#828d9b", "#a7b2c1", "#cdd9e8", "#e4f0ff"] },
-      "text": { "role": "neutral", "displayName": "Text", "canonical": "oklch(93.5% 0.008 253.9)", "tonalRamp": ["#090b0f", "#26292d", "#45484c", "#66696e", "#898c91", "#aeb1b6", "#d4d8dd", "#ebeff4"] },
-      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "oklch(67.1% 0.027 252.0)", "tonalRamp": ["#040c16", "#1f2a36", "#3d4956", "#5e6a78", "#818e9c", "#a5b3c2", "#cbd9e9", "#e2f0ff"] },
-      "faint": { "role": "neutral", "displayName": "Faint", "canonical": "oklch(60.7% 0.022 245.8)", "tonalRamp": ["#040c14", "#202a33", "#3e4953", "#5f6a75", "#828e99", "#a6b3be", "#ccd9e5", "#e3f0fd"] },
-      "amber": { "role": "primary", "displayName": "Signal Amber", "canonical": "oklch(76.1% 0.141 72.1)", "tonalRamp": ["#290000", "#4f1000", "#743400", "#995700", "#c07b00", "#e8a13a", "#ffc765", "#ffdf7d"] },
-      "amber-dim": { "role": "primary", "displayName": "Amber Dim", "canonical": "oklch(53.0% 0.093 76.7)", "tonalRamp": ["#1f0100", "#411f00", "#633f00", "#876121", "#ac8447", "#d3a96c", "#fad091", "#ffe7a8"] },
-      "teal": { "role": "secondary", "displayName": "Live Teal", "canonical": "oklch(66.3% 0.097 189.8)", "tonalRamp": ["#001514", "#003633", "#005753", "#007a75", "#319f99", "#5dc5be", "#86ece5", "#9dfffd"] },
-      "teal-dim": { "role": "secondary", "displayName": "Teal Dim", "canonical": "oklch(44.6% 0.061 189.1)", "tonalRamp": ["#001210", "#00322f", "#14524e", "#3b7470", "#5f9894", "#83beb9", "#a9e5e0", "#c0fcf7"] },
-      "error": { "role": "neutral", "displayName": "Error Red (Tailwind red-400, borrowed)", "canonical": "oklch(71.1% 0.166 22.2)", "tonalRamp": ["#380000", "#630000", "#8c0019", "#b5333a", "#df5a5c", "#ff8180", "#ffa8a5", "#ffbfbb"] }
+      "cobalt": { "role": "primary", "displayName": "Cover Cobalt", "canonical": "#1B3FD6", "tonalRamp": ["oklch(15% 0.09 265)", "oklch(26% 0.15 265)", "oklch(37% 0.20 265)", "oklch(46% 0.23 265)", "oklch(58% 0.19 265)", "oklch(72% 0.13 265)", "oklch(85% 0.07 265)", "oklch(95% 0.02 265)"] },
+      "signal": { "role": "secondary", "displayName": "Callout Yellow", "canonical": "#FFD500", "tonalRamp": ["oklch(15% 0.03 95)", "oklch(28% 0.06 95)", "oklch(41% 0.085 95)", "oklch(54% 0.11 95)", "oklch(67% 0.14 95)", "oklch(80% 0.16 95)", "oklch(89% 0.18 95)", "oklch(95% 0.08 95)"] },
+      "paper": { "role": "neutral", "displayName": "Page White", "canonical": "#FFFFFF", "tonalRamp": ["oklch(15% 0 0)", "oklch(27% 0 0)", "oklch(39% 0 0)", "oklch(51% 0 0)", "oklch(63% 0 0)", "oklch(75% 0 0)", "oklch(87% 0 0)", "oklch(100% 0 0)"] },
+      "ink": { "role": "neutral", "displayName": "Press Black", "canonical": "#101216", "tonalRamp": ["oklch(18% 0.008 265)", "oklch(28% 0.01 265)", "oklch(39% 0.012 265)", "oklch(50% 0.012 265)", "oklch(62% 0.012 265)", "oklch(73% 0.01 265)", "oklch(85% 0.008 265)", "oklch(95% 0.004 265)"] },
+      "shade": { "role": "neutral", "displayName": "Table Tint", "canonical": "#EDF0F4", "tonalRamp": ["oklch(15% 0.006 255)", "oklch(27% 0.008 255)", "oklch(39% 0.01 255)", "oklch(51% 0.01 255)", "oklch(63% 0.01 255)", "oklch(75% 0.01 255)", "oklch(87% 0.008 255)", "oklch(95.5% 0.006 255)"] },
+      "muted": { "role": "neutral", "displayName": "Pencil Grey", "canonical": "#4A5263", "tonalRamp": ["oklch(15% 0.02 265)", "oklch(28% 0.028 265)", "oklch(44% 0.03 265)", "oklch(54% 0.03 265)", "oklch(65% 0.028 265)", "oklch(76% 0.022 265)", "oklch(87% 0.012 265)", "oklch(95% 0.005 265)"] },
+      "rule": { "role": "neutral", "displayName": "Hairline Blue-Grey", "canonical": "#C3CAD6", "tonalRamp": ["oklch(15% 0.012 260)", "oklch(27% 0.016 260)", "oklch(39% 0.018 260)", "oklch(51% 0.02 260)", "oklch(63% 0.02 260)", "oklch(74% 0.019 260)", "oklch(83.5% 0.018 260)", "oklch(95% 0.007 260)"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero H1 only, exactly one instance per page." },
-      "headline": { "displayName": "Headline", "purpose": "Section H2s (About, Projects, Contact)." },
-      "title": { "displayName": "Title", "purpose": "Project card H3s and the hero 'currently building' project name." },
-      "body": { "displayName": "Body", "purpose": "Narrative paragraphs; a denser text-sm variant carries project card descriptions." },
-      "label": { "displayName": "Label / Eyebrow", "purpose": "The `.eyebrow` utility: section `// label` headers and small mono tags." }
+      "display": { "displayName": "Cover Name", "purpose": "The name on the cover." },
+      "numeral": { "displayName": "Chapter Numeral", "purpose": "Poster-size chapter numbers in the condensed cut." },
+      "headline": { "displayName": "Chapter Title", "purpose": "Chapter titles and the back-cover name." },
+      "title": { "displayName": "Subhead", "purpose": "Steps, figure names, service names, table headings." },
+      "body": { "displayName": "Body", "purpose": "Explanations, 40 to 62ch." },
+      "label": { "displayName": "Label", "purpose": "Field labels, key terms, figure numbers." }
     },
-    "shadows": [
-      { "name": "hero-panel-lift", "value": "0 20px 60px -30px rgba(0,0,0,0.9)", "purpose": "Used exactly once, on the hero status panel. Not a reusable elevation level." }
-    ],
+    "shadows": [],
     "motion": [
-      { "name": "pulse-dot", "value": "pulse-dot 2s ease-in-out infinite (opacity 1→0.35→1, scale 1→0.85→1)", "purpose": "Marks anything 'live': status dots, badges, feed indicators." },
-      { "name": "fade-up", "value": "fade-up 0.6s ease-out both (translateY 12px→0, opacity 0→1)", "purpose": "Staggered entrance for hero content blocks." },
-      { "name": "draw-x", "value": "draw-x 0.7s ease-out both (scaleX 0→1)", "purpose": "Underline draw-in beneath the hero's emphasized word." },
-      { "name": "feed", "value": "feed 1.2s ease-in-out infinite (scaleY 0.3→1→0.3), staggered per bar", "purpose": "Ambient activity bars in the hero 'currently building' readout." }
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Drawing separation and arrivals." },
+      { "name": "layer-separate", "value": "transform 0.8s", "purpose": "Exploded drawing layers move vertically only." },
+      { "name": "button-state", "value": "0.18s", "purpose": "Button fill, text and border changes." },
+      { "name": "tab-pull", "value": "transform 200ms", "purpose": "Index tab slides out." },
+      { "name": "pop-in", "value": "0.45s", "purpose": "Alert envelope arrives." },
+      { "name": "retry-spin", "value": "1.1s linear infinite", "purpose": "Retry arrows while a retry is shown." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -43,91 +38,106 @@
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Paper Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Main call-to-action: hero 'view work', form submit, project card 'visit'.",
-      "html": "<button class=\"ds-btn-primary\">view work →</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #E8A13A; color: #0E1116; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; font-weight: 500; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; transition: background-color 0.2s ease; } .ds-btn-primary:hover { background: rgba(232, 161, 58, 0.9); } .ds-btn-primary:focus-visible { outline: 2px solid #3AA6A0; outline-offset: 2px; } .ds-btn-primary:disabled { cursor: not-allowed; opacity: 0.6; }"
+      "refersTo": "button-paper",
+      "description": "Main action on a cobalt band.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-btn-paper\" href=\"#\">See the work</a></div>",
+      "css": ".ds-band { background: #1B3FD6; padding: 24px; } .ds-btn-paper { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 2px solid #FFFFFF; border-radius: 3px; background: #FFFFFF; color: #1B3FD6; font: 700 16px Archivo, system-ui, sans-serif; text-decoration: none; transition: background-color .18s, color .18s, border-color .18s; } .ds-btn-paper:hover { background: #101216; border-color: #101216; color: #FFFFFF; } .ds-btn-paper:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }"
     },
     {
-      "name": "Secondary Button",
+      "name": "Outline Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Lower-emphasis action: download CV, project 'source' link.",
-      "html": "<button class=\"ds-btn-secondary\">download cv</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: #1B222B; color: #E6EAEF; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; font-weight: 400; padding: 12px 24px; border: 1px solid #26303B; border-radius: 6px; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease; } .ds-btn-secondary:hover { border-color: #3AA6A0; color: #3AA6A0; } .ds-btn-secondary:focus-visible { outline: 2px solid #3AA6A0; outline-offset: 2px; }"
+      "refersTo": "button-outline",
+      "description": "Second action on a cobalt band.",
+      "html": "<div class=\"ds-band-o\"><a class=\"ds-btn-outline\" href=\"#\">Download CV</a></div>",
+      "css": ".ds-band-o { background: #1B3FD6; padding: 24px; } .ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 2px solid #FFFFFF; border-radius: 3px; color: #FFFFFF; font: 700 16px Archivo, system-ui, sans-serif; text-decoration: none; transition: background-color .18s, color .18s; } .ds-btn-outline:hover { background: #FFFFFF; color: #1B3FD6; } .ds-btn-outline:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }"
     },
     {
-      "name": "Skill Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Read-only tag for skills/tech in the About spec sheet and project cards.",
-      "html": "<span class=\"ds-chip\">TypeScript</span>",
-      "css": ".ds-chip { display: inline-block; background: rgba(14, 17, 22, 0.5); color: #78848F; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; padding: 2px 8px; border: 1px solid #26303B; border-radius: 4px; transition: border-color 0.2s ease, color 0.2s ease; } .ds-chip.ds-chip-interactive:hover { border-color: #E8A13A; color: #E8A13A; }"
+      "name": "Cobalt Button",
+      "kind": "button",
+      "refersTo": "button-cobalt",
+      "description": "Action on white.",
+      "html": "<button class=\"ds-btn-cobalt\">Send message</button>",
+      "css": ".ds-btn-cobalt { min-height: 52px; padding: 0 24px; border: 2px solid #1B3FD6; border-radius: 3px; background: #1B3FD6; color: #FFFFFF; font: 700 16px Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color .18s, border-color .18s; } .ds-btn-cobalt:hover { background: #101216; border-color: #101216; } .ds-btn-cobalt:focus-visible { outline: 3px solid #1B3FD6; outline-offset: 3px; } .ds-btn-cobalt:disabled { opacity: .6; cursor: progress; }"
     },
     {
-      "name": "Panel Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Generic raised container: project cards, contact form, spec sheet, credential blocks.",
-      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Card title</p><p class=\"ds-card-body\">Supporting copy sits here in the muted body color.</p></div>",
-      "css": ".ds-card { background: #151A21; border: 1px solid #26303B; border-radius: 12px; padding: 24px; } .ds-card-title { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.025em; color: #E6EAEF; margin: 0 0 8px; } .ds-card-body { font-family: 'Inter', system-ui, sans-serif; font-size: 14px; line-height: 1.625; color: #8A97A6; margin: 0; }"
-    },
-    {
-      "name": "Text Input",
+      "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Contact form field (email, subject, message).",
-      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"you@company.com\" />",
-      "css": ".ds-input { width: 100%; background: rgba(14, 17, 22, 0.6); border: 1px solid #26303B; border-radius: 6px; color: #E6EAEF; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; padding: 10px 14px; transition: border-color 0.2s ease; } .ds-input::placeholder { color: #78848F; } .ds-input:focus { outline: none; border-color: #3AA6A0; }"
+      "description": "Ruled field with a bold label.",
+      "html": "<label class=\"ds-field\">Your email<input class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field { display: block; font: 700 14px Archivo, system-ui, sans-serif; color: #101216; } .ds-input { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 2px solid #101216; border-radius: 3px; background: #FFFFFF; color: #101216; font: 400 16px Archivo, system-ui, sans-serif; } .ds-input::placeholder { color: #4A5263; } .ds-input:focus { border-color: #1B3FD6; } .ds-input:focus-visible { outline: 3px solid #1B3FD6; outline-offset: 3px; } .ds-input[aria-invalid=true] { background: #EDF0F4; }"
     },
     {
-      "name": "Eyebrow Label",
-      "kind": "custom",
-      "refersTo": "label",
-      "description": "The recurring `// section` header device.",
-      "html": "<p class=\"ds-eyebrow\"><span class=\"ds-eyebrow-mark\">//</span> about</p>",
-      "css": ".ds-eyebrow { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #78848F; margin: 0; } .ds-eyebrow-mark { color: #3AA6A0; }"
+      "name": "Index Tabs",
+      "kind": "nav",
+      "refersTo": "index-tab",
+      "description": "Thumb tabs on the right page edge; the current one is inked and pulled out.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-on\" href=\"#\"><b>1</b><span>How it works</span></a><a class=\"ds-tab\" href=\"#\"><b>2</b><span>Work</span></a></nav>",
+      "css": ".ds-tabs { display: flex; flex-direction: column; align-items: flex-end; } .ds-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px; height: 120px; padding: 4px 0; margin-top: -2px; border: 2px solid #101216; border-right: 0; border-radius: 8px 0 0 8px; background: #FFFFFF; color: #101216; text-decoration: none; transform: translateX(8px); transition: transform .2s; font-family: Archivo, system-ui, sans-serif; } .ds-tab b { font-size: 24px; font-weight: 900; font-variation-settings: 'wdth' 64; line-height: 1; } .ds-tab span { writing-mode: vertical-rl; font-size: 12px; font-weight: 700; white-space: nowrap; } .ds-tab:hover { transform: none; } .ds-tab-on { background: #101216; color: #FFFFFF; transform: none; } .ds-tab:focus-visible { outline: 3px solid #1B3FD6; outline-offset: 3px; }"
     },
     {
-      "name": "Live Badge",
+      "name": "Balloon Key",
+      "kind": "chip",
+      "refersTo": "balloon",
+      "description": "Numbered reference mark matched to a figure.",
+      "html": "<ol class=\"ds-key\"><li><span class=\"ds-balloon\">1</span>The best rate today</li><li><span class=\"ds-balloon\">2</span>Currency converter</li></ol>",
+      "css": ".ds-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font: 400 14px Archivo, system-ui, sans-serif; color: #101216; } .ds-key li { display: flex; align-items: center; gap: 8px; } .ds-balloon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 2px solid #101216; border-radius: 50%; background: #FFD500; font-size: 12px; font-weight: 800; }"
+    },
+    {
+      "name": "Chapter Opening",
       "kind": "custom",
-      "refersTo": "chip",
-      "description": "The 'available' / 'live' / 'online' pill with a pulsing status dot.",
-      "html": "<span class=\"ds-live-badge\"><span class=\"ds-dot\"></span>available</span>",
-      "css": ".ds-live-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(58, 166, 160, 0.1); border: 1px solid #245F5B; color: #3AA6A0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; padding: 4px 12px; border-radius: 9999px; } .ds-live-badge .ds-dot { width: 6px; height: 6px; border-radius: 9999px; background: #3AA6A0; animation: ds-pulse-dot 2s ease-in-out infinite; } @keyframes ds-pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }"
+      "description": "Poster numeral and title closed by a 2px rule.",
+      "html": "<div class=\"ds-chapter\"><span class=\"ds-numeral\">3</span><h2 class=\"ds-head\">What I can build for you.</h2></div>",
+      "css": ".ds-chapter { display: flex; align-items: flex-end; gap: 24px; padding-bottom: 20px; border-bottom: 2px solid #101216; color: #101216; font-family: Archivo, system-ui, sans-serif; } .ds-numeral { font-size: 104px; font-weight: 900; font-variation-settings: 'wdth' 64; line-height: .74; } .ds-head { margin: 0; max-width: 20ch; font-size: 36px; font-weight: 750; font-variation-settings: 'wdth' 112; line-height: 1.02; letter-spacing: -.022em; }"
+    },
+    {
+      "name": "Specification List",
+      "kind": "custom",
+      "description": "Ruled term and value rows with alternate tint.",
+      "html": "<dl class=\"ds-spec\"><div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, PHP</dd></div><div><dt>Data</dt><dd>MongoDB, PostgreSQL, MySQL, Firebase</dd></div></dl>",
+      "css": ".ds-spec { margin: 0; border-top: 2px solid #101216; font: 400 16px Archivo, system-ui, sans-serif; color: #101216; } .ds-spec div { display: grid; grid-template-columns: 8rem minmax(0,1fr); gap: 24px; padding: 14px 12px; border-bottom: 1px solid #C3CAD6; } .ds-spec div:nth-child(odd) { background: #EDF0F4; } .ds-spec dt { font-weight: 700; } .ds-spec dd { margin: 0; }"
+    },
+    {
+      "name": "Reply Card Header",
+      "kind": "card",
+      "description": "White tear-off card on cobalt with a dashed perforation.",
+      "html": "<div class=\"ds-card-band\"><div class=\"ds-card\"><div class=\"ds-perf\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.5 8 21 18M8.5 16 21 6\"/></svg>Reply card</div><div class=\"ds-card-body\">Fields go here.</div></div></div>",
+      "css": ".ds-card-band { background: #1B3FD6; padding: 24px; } .ds-card { border-radius: 3px; background: #FFFFFF; color: #101216; font-family: Archivo, system-ui, sans-serif; } .ds-perf { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 2px dashed #101216; font-size: 18px; font-weight: 800; font-variation-settings: 'wdth' 112; } .ds-card-body { padding: 24px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Live Systems Console",
-    "overview": "The site reads as a monitoring console for systems that are actually running, not a decorative resume. Its central device is the hero's status panel: a bordered instrument reading online, live status rows, and a currently building readout with animated feed bars, all rendered in monospace. That same console vocabulary repeats everywhere else at lower volume: section headers are prefixed like code comments (// about, // selected work, // contact), a faint engineering grid sits behind the whole page, and a teal pulse dot marks anything live (available-for-work badges, deployed project cards, the footer). There is deliberately no light mode; color-scheme: dark is a structural commitment, not a default left unset.\n\nThe palette runs almost entirely on three near-black neutrals (ink / panel / panel-2) separated by hairline borders rather than shadows, with exactly two signal colors doing all the semantic work: amber for active, building, call to action and teal for healthy, live, links. Nothing else competes with them, there is no tertiary accent and no decorative gradient beyond one very low-opacity radial glow behind the hero.\n\nTypography carries three distinct jobs rather than a single hierarchy: Space Grotesk (display) is reserved for headings and nothing else, Inter (body) carries narrative prose, and JetBrains Mono is the console's own voice, used for eyebrows, buttons, nav, badges, form labels, and every readout value. That third font is doing as much identity work as the color system; a page with the headings and colors right but body copy set in the mono font, or CTAs set in Inter, would immediately read as off-model.",
+    "northStar": "The Owner's Manual",
+    "overview": "The site documents a person the way a good 1970s consumer manual documents an appliance: in plain language, with a cover, numbered chapters, labelled figures, ruled tables and a reply card at the back. The tone is dependable and explanatory. It refuses the dark terminal portfolio.\n\nPages are white with black ink. Cobalt is the cover stock and fills whole bands edge to edge. Yellow points at things. Everything is printed flat: structure comes from rules, boxes and large numerals, and the one piece of depth is a flat-shaded exploded drawing. One variable family does all the work by changing width, from a condensed cut for numbers to a wide cut for headings.",
     "keyCharacteristics": [
-      "Near-black, single-hue neutral stack (ink/panel/panel-2) with hairline borders, not shadows, as the primary depth device.",
-      "Exactly two signal colors (amber = active/CTA, teal = live/healthy), each with a dim variant for low-emphasis contexts (pills, badges).",
-      "Three-font system with strict role separation: Space Grotesk for headings only, Inter for narrative body copy, JetBrains Mono for every piece of interface chrome (labels, buttons, nav, badges, status text).",
-      "Monospace 'code comment' motif (//) used as the recurring section-eyebrow device.",
-      "Flat by default; the one hero status panel is the system's single deliberate, non-repeated lift."
+      "Light only. White paper, ink type, full-bleed cobalt and ink bands.",
+      "Numbered chapters, numbered figures, numbered balloons.",
+      "Ink rules and ruled tables as the organising device.",
+      "Flat: no shadows, no gradients, near-square corners.",
+      "Plain sentences in sentence case."
     ],
     "rules": [
-      { "name": "The Two-Signal Rule", "body": "Only amber and teal are allowed to carry meaning. Amber means act now or this is actively being built. Teal means this is live and healthy. A third accent color anywhere in the system breaks the console's legibility.", "section": "colors" },
-      { "name": "The Border-Not-Shadow Rule", "body": "Depth between ink, panel, and panel-2 is expressed through a one-step brightness increase plus a line hairline border, never a shadow.", "section": "colors" },
-      { "name": "The One Display Rule", "body": "Space Grotesk display-weight type appears exactly once per page, in the hero H1. Section headlines and card titles use the same family but never the largest size; nothing should out-shout the hero's opening line.", "section": "typography" },
-      { "name": "The Flat-By-Default, One-Exception Rule", "body": "Nothing else on the page may take a shadow. If a future component needs to feel elevated, reach for a brighter panel tone and a line border first; the hero shadow is spent on the hero.", "section": "elevation" }
+      { "name": "The Pointing Yellow Rule", "body": "Yellow marks the thing being referred to or warned about. It is never a decorative fill, a section ground or a button.", "section": "colors" },
+      { "name": "The Spot Colour Rule", "body": "Cobalt is a flat spot ink: a whole band or a single functional mark. Its only tints are the pale plate sides inside the exploded drawing. On a cobalt band, type, rules and focus rings switch to white.", "section": "colors" },
+      { "name": "The Wide Words, Narrow Numbers Rule", "body": "Headings use the wide cut; chapter numbers use the condensed cut. Running text stays at normal width.", "section": "typography" },
+      { "name": "The Printed Page Rule", "body": "If an effect could not be printed in flat inks, it does not belong.", "section": "elevation" }
     ],
     "dos": [
-      "Do keep JetBrains Mono for every piece of interface chrome (nav, buttons, labels, badges, status text); it's as much the identity as the color palette.",
-      "Do use the // eyebrow device for any new section header, prefixed in teal.",
-      "Do use amber for exactly one focal action or state per screen; if two things both feel like they need amber, one of them is wrong.",
-      "Do build new elevated surfaces with a brighter neutral tone + line border before reaching for a shadow.",
-      "Do keep border radius scaled to role: 4px for tags, 6px for controls, 8-12px for containers, full for pills/dots."
+      "Do open each chapter with its numeral, title and 2px rule, and keep the number matched to its index tab.",
+      "Do present facts as ruled tables or term and value lists.",
+      "Do number figures in one sequence and cite them by number.",
+      "Do keep yellow to balloons, cautions and the item being referred to.",
+      "Do switch type, rules and focus rings to white on cobalt, and restore cobalt focus on white cards inside it.",
+      "Do write in plain sentences, and say when a drawing is an illustration and not a live feed."
     ],
     "donts": [
-      "Don't introduce a third signal color; amber and teal already cover the system's entire semantic range.",
-      "Don't add a second shadow anywhere; the hero status panel's shadow is spent, it does not establish a reusable elevation level.",
-      "Don't set body prose in JetBrains Mono, or interface chrome (buttons, nav, labels) in Inter; the role split between the two is deliberate and load-bearing.",
-      "Don't introduce a light mode or make color-scheme conditional; darkness is a structural commitment (:root { color-scheme: dark }), not a default left unset.",
-      "Don't use error (red-400) for anything besides form validation/error messaging."
+      "Don't add a dark mode or terminal styling.",
+      "Don't add box shadows, gradients, glows or blur.",
+      "Don't use yellow as a button, band or ornament.",
+      "Don't introduce a second Latin typeface or a monospace face.",
+      "Don't set small tracked uppercase kickers above headings.",
+      "Don't round cards or buttons beyond 3px."
     ]
   }
 }

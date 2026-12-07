@@ -20,11 +20,12 @@ Not a generic "I know React" portfolio: the through-line across the featured pro
 
 ## Operating Context
 
-Trilingual environment (FR/EN/AR) reflected in shipped work (Sarrafli is FR/EN/AR RTL). Based in Tunis, UTC+1. All featured projects are live, deployed systems, not mockups or local-only demos; each project entry links to a working preview and, where the code is open, a repo. The site itself is deployed at https://dhiabejaoui.com/, with the legacy https://dhia-portfolio.vercel.app/ domain permanently redirected.
+Trilingual environment (FR/EN/AR) reflected in shipped work (Sarrafli is FR/EN/AR RTL). Based in Bizerte, Tunisia, UTC+1. All featured projects are live, deployed systems, not mockups or local-only demos; each project entry links to a working preview and, where the code is open, a repo. The site itself is deployed at https://dhiabejaoui.com/, with the legacy https://dhia-portfolio.vercel.app/ domain permanently redirected.
 
 ## Capabilities and Constraints
 
-- Single-page site: Navbar, Hero, About, Projects, Email/contact, Footer, composed in `src/app/page.js`. No routing beyond this one page.
+- Single-page site: Navbar, Hero, Projects, Services, About, Email/contact, Footer, composed in `src/app/page.js`. No routing beyond this one page.
+- Services offered are limited to what a featured project proves: company websites, web apps and APIs, data pipelines, multilingual interfaces, AI features. No prices, timelines, or guarantees are published.
 - Content (projects, skills, credentials) is hardcoded as JS data literals in components, not pulled from a CMS. Adding a project or skill means editing the array directly.
 - Contact form (`EmailSection.jsx` → `src/app/api/send/route.js`) sends mail via Resend, validated client- and server-side against a shared Zod schema (email; subject 3-120 chars; message 10-2000 chars).
 - No test suite configured in the repo.
@@ -37,10 +38,11 @@ Trilingual environment (FR/EN/AR) reflected in shipped work (Sarrafli is FR/EN/A
 
 ## Evidence on Hand
 
-- Four real, deployed projects with live preview URLs and (for two of them) public repos: Sparkling (company site), Sarrafli (FX data platform), CodeSensei (AI code review tool), Weather App.
-- Real certifications (Claude Code 101, Claude Code in Action, Introduction to Agent Skills, Introduction to Subagents, all Anthropic, 2026) and two real institutions (ESPRIT, ISSATM).
+- Three real, deployed projects with live preview URLs: Sarrafli (FX data platform), Sparkling (company site), and CodeSensei (AI code review tool, the one with a public repo).
+- Real certifications (AWS Certified Cloud Practitioner, December 2026, valid to December 2029; Apollo Graph Developer, Associate, November 2026; Claude Code 101, Claude Code in Action, Introduction to Agent Skills, Introduction to Subagents, all Anthropic, 2026) and two real institutions (ESPRIT, ISSATM). Each certificate has a public verification page, linked from the Certification table.
+- Sarrafli tracks 14 Tunisian banks plus the Central Bank of Tunisia.
 - A real downloadable resume at `/resume.pdf`.
-- No testimonials, client quotes, press mentions, or usage/traffic metrics exist for any project. Future work must not fabricate these; the four listed projects and their true descriptions are the only evidence base until the user adds more.
+- No testimonials, client quotes, press mentions, or usage/traffic metrics exist for any project. Future work must not fabricate these; the three listed projects and their true descriptions are the only evidence base until the user adds more.
 
 ## Product Principles
 

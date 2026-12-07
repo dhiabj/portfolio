@@ -1,77 +1,102 @@
 import React from 'react';
 import Image from 'next/image';
-import { CodeBracketIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline';
-import Link from 'next/link';
+import { ArrowUpRightIcon } from '@heroicons/react/24/solid';
 
-const ProjectCard = ({
-  index,
-  imgUrl,
-  title,
-  kind,
-  description,
-  gitUrl,
-  skills,
-  previewUrl,
-}) => {
+const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const Reference = ({ url }) => (
+  <a href={url} target="_blank" rel="noopener" className="inline-flex items-start gap-1 font-bold [overflow-wrap:anywhere] text-cobalt underline">
+    {/* Long addresses wrap after a dot, slash or hyphen, never inside a word. */}
+    <span>
+      {bare(url)
+        .split(/(?<=[./-])/)
+        .map((piece, i) => (
+          <React.Fragment key={i}>
+            {piece}
+            <wbr />
+          </React.Fragment>
+        ))}
+    </span>
+    <ArrowUpRightIcon className="mt-1 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+  </a>
+);
+
+const Row = ({ label, children }) => (
+  <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-rule py-2.5">
+    <dt className="font-bold">{label}</dt>
+    <dd>{children}</dd>
+  </div>
+);
+
+const Balloon = ({ n, className = '', style }) => (
+  <span
+    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-signal text-xs font-extrabold text-ink sm:h-7 sm:w-7 ${className}`}
+    style={style}>
+    {n}
+  </span>
+);
+
+// Every project is drawn the same way and at the same scale, so they compare.
+const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, gitUrl, skills, previewUrl }) => {
   return (
-    <article className="group overflow-hidden rounded-xl border border-line bg-panel transition-colors hover:border-line/80 md:grid md:grid-cols-[minmax(0,42%)_1fr]">
-      {/* Preview */}
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line md:border-b-0 md:border-r">
-        <Image
-          src={imgUrl}
-          alt={`${title} preview`}
-          fill
-          sizes="(max-width: 768px) 100vw, 42vw"
-          className="object-cover object-top opacity-90 transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-panel/60 to-transparent" />
+    <article
+      id={slug}
+      className="grid scroll-mt-24 items-start gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+      <div>
+        <a
+          href={previewUrl}
+          target="_blank"
+          rel="noopener"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="block border-2 border-ink bg-shade p-3 sm:p-5">
+          <span className="relative block aspect-[16/10] border border-ink bg-paper">
+            <Image
+              src={image}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 740px"
+              className="object-cover object-top"
+            />
+            {callouts.map(([x, y, label], i) => (
+              <Balloon
+                key={label}
+                n={i + 1}
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                style={{ left: `${x}%`, top: `${y}%` }}
+              />
+            ))}
+          </span>
+        </a>
+        <ol className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {callouts.map(([, , label], i) => (
+            <li key={label} className="flex items-center gap-2">
+              <Balloon n={i + 1} />
+              {label}
+            </li>
+          ))}
+        </ol>
       </div>
 
-      {/* Content */}
-      <div className="flex flex-col p-6 lg:p-8">
-        <div className="flex items-center justify-between font-mono text-xs">
-          <span className="text-faint">
-            {String(index + 1).padStart(2, '0')} · {kind}
-          </span>
-          <span className="flex items-center gap-1.5 text-teal">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal animate-pulse-dot" />
-            live
-          </span>
+      <div>
+        <div className="flex items-baseline gap-4 border-b-2 border-ink pb-3">
+          <span className="whitespace-nowrap text-sm font-extrabold">Fig. {figure}</span>
+          <h3 className="subhead">{title}</h3>
         </div>
+        <p className="mt-4 max-w-[62ch] leading-relaxed">{description}</p>
 
-        <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-text">
-          {title}
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted">{description}</p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {skills.map((skill) => (
-            <span
-              key={skill}
-              className="rounded border border-line bg-ink/50 px-2 py-0.5 font-mono text-[11px] text-faint">
-              {skill}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-6 flex items-center gap-3 pt-1">
-          {previewUrl && (
-            <Link
-              href={previewUrl}
-              target="_blank"
-              className="flex items-center gap-2 rounded-md bg-amber px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:bg-amber/90">
-              visit <ArrowUpRightIcon className="h-3.5 w-3.5" />
-            </Link>
-          )}
+        <dl className="mt-5 border-t border-rule text-sm">
+          <Row label="Type">{kind}</Row>
+          <Row label="Built with">{skills.join(', ')}</Row>
+          <Row label="Live at">
+            <Reference url={previewUrl} />
+          </Row>
           {gitUrl && (
-            <Link
-              href={gitUrl}
-              target="_blank"
-              className="flex items-center gap-2 rounded-md border border-line bg-panel-2 px-4 py-2 font-mono text-xs text-text transition-colors hover:border-teal hover:text-teal">
-              <CodeBracketIcon className="h-4 w-4" /> source
-            </Link>
+            <Row label="Code at">
+              <Reference url={gitUrl} />
+            </Row>
           )}
-        </div>
+        </dl>
       </div>
     </article>
   );
