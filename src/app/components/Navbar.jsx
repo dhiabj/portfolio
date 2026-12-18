@@ -5,11 +5,10 @@ import { Bars2Icon, XMarkIcon } from '@heroicons/react/24/solid';
 import useCurrentBlock from './useCurrentBlock';
 
 const SECTIONS = [
-  { n: 1, title: 'How it works', id: 'how' },
-  { n: 2, title: 'Work', id: 'projects' },
-  { n: 3, title: 'Services', id: 'services' },
-  { n: 4, title: 'About', id: 'about' },
-  { n: 5, title: 'Contact', id: 'contact' },
+  { n: 1, title: 'Work', id: 'projects' },
+  { n: 2, title: 'Services', id: 'services' },
+  { n: 3, title: 'About', id: 'about' },
+  { n: 4, title: 'Contact', id: 'contact' },
 ];
 
 const sectionNodes = () => SECTIONS.map(({ id }) => document.getElementById(id));
@@ -81,7 +80,7 @@ const Navbar = () => {
                 <a
                   href={`#${id}`}
                   aria-current={isOpen ? 'location' : undefined}
-                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/5))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-transform duration-200 focus-visible:translate-x-0 focus-visible:[outline-offset:-6px] ${isOpen ? 'translate-x-0 bg-ink text-paper focus-visible:outline-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
+                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/4))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-transform duration-200 focus-visible:translate-x-0 focus-visible:[outline-offset:-6px] ${isOpen ? 'translate-x-0 bg-ink text-paper focus-visible:outline-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
                   <span className="text-[length:min(1.5rem,3.4svh)] font-black leading-none" style={{ fontVariationSettings: "'wdth' 64" }}>
                     {n}
                   </span>

@@ -90,7 +90,7 @@ const EmailSection = () => {
   return (
     <section id="contact" className="on-cobalt scroll-mt-16 bg-cobalt py-20 text-paper lg:py-28">
       <div className="wrap">
-        <SectionTitle n={5} tone="border-paper">
+        <SectionTitle n={4} tone="border-paper">
           Let&apos;s build something that lasts.
         </SectionTitle>
 

@@ -9,7 +9,6 @@
   --paper: theme('colors.paper');
   /* Side margin of the page, capped by width so large text keeps its room. */
   --gutter: min(1.25rem, 6.25vw);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --header: 4rem;
 }
 
@@ -151,44 +150,6 @@ table {
     top: -0.625rem;
     bottom: -0.625rem;
   }
-
-  /* Anchored content below lg lands under the header and the pinned drawing. */
-  .under-figure {
-    scroll-margin-top: calc(var(--header) + 30svh + 2rem);
-  }
-
-  @media (min-width: 64rem) {
-    .under-figure {
-      scroll-margin-top: var(--header);
-    }
-  }
-}
-
-/* Short, narrow screens (a phone on its side): the drawing scrolls with the
-   page instead of pinning, and is drawn larger. */
-@media (max-width: 63.99rem) and (max-height: 31.25rem) {
-  .pinned-figure {
-    position: static;
-  }
-
-  .pinned-drawing {
-    height: 75svh;
-  }
-
-  .under-figure {
-    scroll-margin-top: var(--header);
-  }
-}
-
-/* Short laptop screens shrink the drawing, so its printed labels grow. */
-@media (min-width: 64rem) and (max-height: 40rem) {
-  .fig-name {
-    font-size: 24px;
-  }
-
-  .fig-note {
-    font-size: 20px;
-  }
 }
 
 /* With very large text there is no room for the word beside the menu icon;
@@ -208,47 +169,6 @@ table {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-}
-
-/* The exploded drawing: layers only ever move straight up and down, so the
-   figure stays registered while it comes apart. */
-.layer {
-  transition: transform 0.8s var(--ease-out);
-}
-
-.guide {
-  transition: d 0.8s var(--ease-out);
-}
-
-.layer-face {
-  transition: fill 0.25s;
-}
-
-.spin-retry {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: spin 1.1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.pop-in {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: pop-in 0.45s var(--ease-out) both;
-}
-
-@keyframes pop-in {
-  from {
-    transform: scale(0.6) translateY(14px);
-  }
-  to {
-    transform: scale(1) translateY(0);
   }
 }
 
