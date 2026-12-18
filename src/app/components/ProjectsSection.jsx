@@ -55,11 +55,10 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="scroll-mt-16 py-20 lg:py-28">
       <div className="wrap">
-        <SectionTitle n={2}>Systems currently in production.</SectionTitle>
+        <SectionTitle n={1}>My work.</SectionTitle>
         <div className="mt-12 flex flex-col gap-20 lg:mt-16 lg:gap-24">
           {projectsData.map((project, index) => (
-            // Fig. 1 is the exploded drawing, so projects start at 2.
-            <ProjectCard key={project.slug} {...project} figure={index + 2} />
+            <ProjectCard key={project.slug} {...project} figure={index + 1} />
           ))}
         </div>
       </div>

@@ -69,7 +69,7 @@ const AboutSection = () => {
   return (
     <section id="about" className="scroll-mt-16 py-20 lg:py-28">
       <div className="wrap">
-        <SectionTitle n={4}>An engineer who thinks in systems, not just screens.</SectionTitle>
+        <SectionTitle n={3}>An engineer who thinks in systems, not just screens.</SectionTitle>
 
         <div className="mt-10 grid gap-6 text-lg leading-relaxed lg:grid-cols-2 lg:gap-12">
           <p className="max-w-[58ch]">
