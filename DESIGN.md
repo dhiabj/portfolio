@@ -238,6 +238,9 @@ Drawn on a 56 unit grid with a 2.5 unit ink stroke, round joins, and exactly one
 ### Exploded Drawing
 Six isometric plates that move only vertically, joined by dashed guides, each with a leader line, balloon and two-line label. Labels are 22 and 18 drawing units, raised to 24 and 20 on desktop screens 640px tall or less. The plate under discussion fills yellow, with darker yellow sides. Plate sides at rest use two pale cobalt tints local to the drawing. Separation eases over 0.8s with `cubic-bezier(0.16, 1, 0.3, 1)`. On load, the cover's plates lift from half closed to closed over the same 0.8s and the callouts and guides fade in behind them; the promise, description, buttons and availability link rise 10px into place, 0 to 130ms apart, while the name stays still. Motion explains a mechanism (coming apart, retrying, an alert arriving); reduced-motion preference collapses it.
 
+### Scrolling
+Chapters print in as they come up from the bottom of the screen: the numeral and title rise 3rem, the chapter rule draws from the left, project figures and the reply card rise, a figure's balloons land in number order, and service rows rise one after another. It follows the scroll position (CSS view timelines, shares of the screen height, so each finishes by about halfway up) and reverses on the way back up. The cover, the sheet, running text and tables in About stay still. A browser without view timelines, print, and reduced-motion preference all get the finished page.
+
 ## Do's and Don'ts
 
 ### Do:

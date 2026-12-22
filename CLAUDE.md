@@ -43,7 +43,7 @@ The visual identity is a printed consumer owner's manual; the site is light only
 - `src/app/globals.css` defines the recurring devices: `.head`, `.subhead`, `.numeral` (width-axis type), `.btn` variants, `.hit` (finger-sized target for a text link), `.under-figure` (scroll margin below the pinned drawing), `.sheet` (the full-page dialog), `.on-cobalt` focus and selection colours, the drawing's `.layer` motion, and a `prefers-reduced-motion` reset.
 - Breakpoints are in rem (`theme.screens`), so large text gets the narrow layout. Keep any new media query in rem too.
 - The cover and `HowItWorks` each render two cuts of `ExplodedDrawing` (compact and wide) and CSS shows one. `useCurrentBlock` listens in the capture phase so it also follows scrolling inside the sheet. The top plate loads `/_next/image?url=%2Fimages%2Fprojects%2F3.png&w=750&q=75`; update it if that screenshot is renamed.
-- Motion is CSS only (the drawing's layers move straight up and down as the reader advances, and once on the cover at load), except the sheet's tapped Close, which uses `element.animate` in `SarrafliSheet.jsx` and checks reduced motion itself, because the global CSS reset does not cover it.
+- Motion is CSS only (the drawing's layers move straight up and down as the reader advances, once on the cover at load, and the scroll entrances in `globals.css`, driven by `animation-timeline: view()` through the `.chapter`, `.figure`, `.pin`, `.reveal` and `.reveal-row` classes), except the sheet's tapped Close, which uses `element.animate` in `SarrafliSheet.jsx` and checks reduced motion itself, because the global CSS reset does not cover it.
 
 ### Contact form
 

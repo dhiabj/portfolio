@@ -42,7 +42,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
     <article
       id={slug}
       className="grid scroll-mt-24 items-start gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-      <div>
+      <div className="figure">
         <a
           href={previewUrl}
           target="_blank"
@@ -62,8 +62,8 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
               <Balloon
                 key={label}
                 n={i + 1}
-                className="absolute -translate-x-1/2 -translate-y-1/2"
-                style={{ left: `${x}%`, top: `${y}%` }}
+                className="pin absolute -translate-x-1/2 -translate-y-1/2"
+                style={{ left: `${x}%`, top: `${y}%`, '--i': i }}
               />
             ))}
           </span>

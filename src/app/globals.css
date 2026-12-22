@@ -323,6 +323,79 @@ html:has(dialog[open]) {
   }
 }
 
+/* Scrolling: chapters print in as they come up from the bottom of the screen.
+   Tied to scroll position, so nothing waits on JavaScript: a browser without
+   view timelines, or a reader who asks for less motion, gets the finished page.
+   Ranges are shares of the screen height, so each plays where it can be watched,
+   tall blocks finish as soon as short ones, and anchor jumps land on finished
+   content on short screens too. Each timeline
+   is declared after `animation`, which would otherwise reset it. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chapter > * {
+      animation: scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0vh entry 35vh;
+    }
+
+    .chapter > h2 {
+      animation-range: entry 5vh entry 40vh;
+    }
+
+    .chapter::after {
+      transform-origin: left;
+      animation: scroll-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 10vh entry 45vh;
+    }
+
+    .figure {
+      view-timeline: --figure block;
+    }
+
+    .figure > * {
+      animation: scroll-rise linear both;
+      animation-timeline: --figure;
+      animation-range: entry 0vh entry 35vh;
+    }
+
+    /* The balloons on a figure land in number order. They are centred with
+       `transform`, so only `scale` may move them. */
+    .figure .pin {
+      animation: scroll-pin linear both;
+      animation-timeline: --figure;
+      animation-range: entry calc(25vh + var(--i) * 7vh) entry calc(35vh + var(--i) * 7vh);
+    }
+
+    .reveal-row > *,
+    .reveal {
+      animation: scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0vh entry 35vh;
+    }
+  }
+}
+
+@keyframes scroll-rise {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes scroll-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes scroll-pin {
+  from {
+    opacity: 0;
+    scale: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

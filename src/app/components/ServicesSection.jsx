@@ -75,7 +75,7 @@ const ServicesSection = () => {
           {SERVICES.map((service) => (
             <li
               key={service.name}
-              className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-[min(1.5rem,7.5vw)] gap-y-3 border-b border-ink py-7 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1.2fr)_12rem] lg:gap-x-10">
+              className="reveal-row grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-[min(1.5rem,7.5vw)] gap-y-3 border-b border-ink py-7 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1.2fr)_12rem] lg:gap-x-10">
               <svg
                 viewBox="0 0 56 56"
                 strokeWidth="2.5"
