@@ -8,30 +8,40 @@ import HowItWorks from './HowItWorks';
 const SarrafliSheet = () => {
   const [open, setOpen] = useState(false);
   const dialog = useRef(null);
+  const exit = useRef(null);
 
   // A layout effect, so the sheet has a size before its contents measure themselves.
   useLayoutEffect(() => {
     if (!open || dialog.current.open) return;
+    const root = document.documentElement;
+    root.style.setProperty('--scrollbar', `${window.innerWidth - root.clientWidth}px`);
     dialog.current.showModal();
     dialog.current.scrollTop = 0;
   }, [open]);
 
-  // A tapped Close slides the sheet back down. From the keyboard (Escape, or a
-  // click with no pointer) it closes at once.
+  // A tapped Close slides the sheet back down, or only fades it for a reader who
+  // asks for less motion. From the keyboard (Escape, or a click with no pointer)
+  // it closes at once.
   const close = ({ detail }) => {
     const sheet = dialog.current;
-    if (!detail || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!detail) {
       sheet.close();
       return;
     }
-    const exit = sheet.animate(
-      { opacity: 0, transform: 'translateY(2.5rem)' },
+    if (exit.current) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    exit.current = sheet.animate(
+      still ? { opacity: 0 } : { opacity: 0, transform: 'translateY(2.5rem)' },
       { duration: 200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
     );
-    exit.onfinish = () => {
-      sheet.close();
-      exit.cancel();
-    };
+    exit.current.onfinish = () => sheet.close();
+  };
+
+  // However the sheet closed, drop the exit so it cannot touch the next opening.
+  const closed = () => {
+    exit.current?.cancel();
+    exit.current = null;
+    setOpen(false);
   };
 
   return (
@@ -42,7 +52,7 @@ const SarrafliSheet = () => {
       <dialog
         ref={dialog}
         aria-labelledby="sarrafli-how"
-        onClose={() => setOpen(false)}
+        onClose={closed}
         className="sheet m-0 h-full max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-cobalt p-0 text-paper">
         {open && (
           <>

@@ -195,8 +195,8 @@ const ExplodedDrawing = ({ open, compact = false, lit = [], fault = -1, classNam
                 );
               })}
             <g className="stroke-ink" strokeWidth="2" strokeLinejoin="round">
-              <polygon points={points([LEFT, FRONT, drop(FRONT, thickness), drop(LEFT, thickness)])} fill={isLit ? LIT_SIDE_LIGHT : SIDE_LIGHT} />
-              <polygon points={points([FRONT, RIGHT, drop(RIGHT, thickness), drop(FRONT, thickness)])} fill={isLit ? LIT_SIDE_DARK : SIDE_DARK} />
+              <polygon className="layer-face" points={points([LEFT, FRONT, drop(FRONT, thickness), drop(LEFT, thickness)])} fill={isLit ? LIT_SIDE_LIGHT : SIDE_LIGHT} />
+              <polygon className="layer-face" points={points([FRONT, RIGHT, drop(RIGHT, thickness), drop(FRONT, thickness)])} fill={isLit ? LIT_SIDE_DARK : SIDE_DARK} />
               <polygon className={`layer-face ${isLit ? 'fill-signal' : 'fill-paper'}`} points={points([BACK, RIGHT, FRONT, LEFT])} />
             </g>
             <g transform={FLAT}>

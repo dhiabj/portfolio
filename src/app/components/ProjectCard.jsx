@@ -49,7 +49,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
           rel="noopener"
           tabIndex={-1}
           aria-hidden="true"
-          className="block border-2 border-ink bg-shade p-3 sm:p-5">
+          className="block border-2 border-ink bg-shade p-3 transition-colors hover:border-cobalt active:bg-rule sm:p-5">
           <span className="relative block aspect-[16/10] border border-ink bg-paper">
             <Image
               src={image}

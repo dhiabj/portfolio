@@ -227,7 +227,7 @@ A white header with the name in the wide cut, a hairline-divided running title (
 Because the index tabs cross white, cobalt and ink grounds, their focus ring is drawn inside the tab: cobalt on a paper tab, white on the current one, and a focused tab pulls out. A "Skip to content" button appears on first focus.
 
 ### Full-page Sheet
-A side chapter opened from a figure ("See how Sarrafli works"). A native modal dialog filling the screen on cobalt, with a sticky 64px white bar holding Sarrafli's own logo (the one place its brand colour appears outside a screenshot), its name and a bordered Close button. It slides up over 0.45s, then the drawing comes apart. A tapped Close slides it back down over 0.2s; Escape and keyboard Close are instant. Both return to the button; the page behind does not scroll.
+A side chapter opened from a figure ("See how Sarrafli works"). A native modal dialog filling the screen on cobalt, with a sticky 64px white bar holding Sarrafli's own logo (the one place its brand colour appears outside a screenshot), its name and a bordered Close button. It slides up over 0.45s, then the drawing comes apart. A tapped Close slides it back down over 0.2s (with reduced motion it only fades, in and out); Escape and keyboard Close are instant. Both return to the button; the page behind does not scroll.
 
 ### Reply Card
 The contact form as a tear-off card: white on the cobalt band, a scissors drawing and title above a 2px dashed line, fields below.

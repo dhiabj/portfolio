@@ -72,7 +72,7 @@ const Navbar = () => {
         </div>
 
         {/* Thumb tabs on the page edge; the open one is inked and pulled out. */}
-        <ul className="fixed right-0 top-[4.5rem] hidden flex-col lg:flex">
+        <ul className="index-tabs fixed right-0 top-[4.5rem] hidden flex-col lg:flex">
           {SECTIONS.map(({ n, title, id }) => {
             const isOpen = current === id;
             return (
@@ -80,7 +80,7 @@ const Navbar = () => {
                 <a
                   href={`#${id}`}
                   aria-current={isOpen ? 'location' : undefined}
-                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/4))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-transform duration-200 ease-[var(--ease-out)] focus-visible:translate-x-0 focus-visible:[outline-offset:-6px] ${isOpen ? 'translate-x-0 bg-ink text-paper focus-visible:outline-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
+                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/4))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-[transform,background-color,color] duration-200 ease-[var(--ease-out)] focus-visible:translate-x-0 focus-visible:[outline-offset:-6px] ${isOpen ? 'translate-x-0 bg-ink text-paper focus-visible:outline-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
                   <span className="text-[length:min(1.5rem,3.4svh)] font-black leading-none" style={{ fontVariationSettings: "'wdth' 64" }}>
                     {n}
                   </span>
@@ -107,7 +107,7 @@ const Navbar = () => {
         <ul id="contents-menu" className="menu-in wrap absolute inset-x-0 top-full max-h-[calc(100svh-var(--header))] overflow-y-auto overscroll-contain border-y-2 border-ink bg-paper pb-3 lg:hidden">
           {SECTIONS.map(({ n, title, id }) => (
             <li key={id} className="border-b border-rule">
-              <a href={`#${id}`} onClick={() => setMenu(false)} className="flex items-baseline gap-4 py-3 text-lg font-bold">
+              <a href={`#${id}`} onClick={() => setMenu(false)} className="flex items-baseline gap-4 py-3 text-lg font-bold active:bg-shade">
                 <span className="w-5 text-2xl font-black text-cobalt" style={{ fontVariationSettings: "'wdth' 64" }}>
                   {n}
                 </span>
@@ -116,7 +116,7 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            <a href="/resume.pdf" target="_blank" rel="noopener" className="block py-3 text-lg font-bold text-cobalt">
+            <a href="/resume.pdf" target="_blank" rel="noopener" className="block py-3 text-lg font-bold text-cobalt active:bg-shade">
               Download CV
             </a>
           </li>

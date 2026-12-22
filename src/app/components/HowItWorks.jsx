@@ -30,6 +30,8 @@ const FAULTS = [
   { status: 'Still failing, so an email alert goes out.', lit: [3], row: 1 },
 ];
 
+const BREAK_LABELS = ['Break one source', 'Playing…', 'Break it again'];
+
 const TROUBLES = [
   ['A bank page stops answering', 'The job retries by itself', 'Nobody'],
   ['It still fails after retrying', 'An email alert is sent', 'Me'],
@@ -38,6 +40,7 @@ const TROUBLES = [
 const Troubleshooting = ({ fault, onBreak }) => {
   const playing = fault >= 0 && fault < FAULTS.length;
   const current = fault >= 0 ? FAULTS[Math.min(fault, FAULTS.length - 1)] : null;
+  const label = BREAK_LABELS[playing ? 1 : fault === -1 ? 0 : 2];
 
   return (
     <>
@@ -76,7 +79,14 @@ const Troubleshooting = ({ fault, onBreak }) => {
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         {/* The scroll margin keeps a focused button clear of the pinned drawing. */}
         <button type="button" className="btn btn-paper under-figure" aria-disabled={playing} onClick={() => !playing && onBreak()}>
-          {playing ? 'Playing…' : fault === -1 ? 'Break one source' : 'Break it again'}
+          {/* The labels share one cell, so the button keeps the widest one's width. */}
+          <span className="grid">
+            {BREAK_LABELS.map((text) => (
+              <span key={text} className={`[grid-area:1/1] ${text === label ? '' : 'invisible'}`}>
+                {text}
+              </span>
+            ))}
+          </span>
         </button>
         <p className="min-h-[1.5rem] font-bold" role="status">
           {current?.status}
