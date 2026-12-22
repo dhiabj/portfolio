@@ -153,7 +153,6 @@ A printed palette: paper, ink and one cobalt spot colour, with a yellow marker h
 
 **Display Font:** Archivo variable, width axis (with system-ui, sans-serif)
 **Body Font:** Archivo (same family)
-**Arabic script:** Noto Kufi Arabic, only for Arabic text, marked `lang="ar"` and `dir="rtl"`.
 
 **Character:** A single grotesque that changes width to change job. Wide and heavy reads like a product nameplate; condensed and black reads like a chapter number.
 

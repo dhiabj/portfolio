@@ -15,6 +15,7 @@ const sectionNodes = () => SECTIONS.map(({ id }) => document.getElementById(id))
 
 const Navbar = () => {
   const [menu, setMenu] = useState(false);
+  const header = useRef(null);
   const toggle = useRef(null);
   // The open section's tab is inked.
   const current = SECTIONS[useCurrentBlock(sectionNodes, 0.4)]?.id;
@@ -26,8 +27,16 @@ const Navbar = () => {
       setMenu(false);
       toggle.current?.focus();
     };
+    // The menu lies over the page, so a press outside the header closes it.
+    const dismiss = (event) => {
+      if (!header.current.contains(event.target)) setMenu(false);
+    };
     window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
+    window.addEventListener('pointerdown', dismiss);
+    return () => {
+      window.removeEventListener('keydown', close);
+      window.removeEventListener('pointerdown', dismiss);
+    };
   }, [menu]);
 
   // The menu closes once focus moves on to the page. No target means a click on
@@ -37,7 +46,7 @@ const Navbar = () => {
   };
 
   return (
-    <header onBlur={closeOnLeave} className="sticky top-0 z-40 border-b-2 border-ink bg-paper">
+    <header ref={header} onBlur={closeOnLeave} className="sticky top-0 z-40 border-b-2 border-ink bg-paper">
       <nav className="wrap header-bar flex h-[calc(var(--header)-2px)] items-stretch justify-between gap-[min(1rem,3vw)]" aria-label="Contents">
         <Link href="/#" className="flex min-w-0 items-center gap-3 leading-tight lg:whitespace-nowrap">
           <span className="text-lg font-extrabold leading-tight tracking-tight" style={{ fontVariationSettings: "'wdth' 112" }}>

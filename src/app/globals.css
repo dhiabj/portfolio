@@ -68,8 +68,9 @@ a {
 }
 
 /* A focused control stops below the sticky header, outline included. Not
-   scroll-padding on html: that scrolls the page when a header control takes focus. */
-:is(main, footer) :is(a, button, input, textarea, [tabindex]) {
+   scroll-padding on html: that scrolls the page when a header control takes focus.
+   `:where` adds no specificity, so `.under-figure` can ask for more room. */
+:where(main, footer) :where(a, button, input, textarea, [tabindex]) {
   scroll-margin-top: calc(var(--header) + 0.5rem);
 }
 
@@ -170,7 +171,7 @@ table {
 
   @media (min-width: 64rem) {
     .under-figure {
-      scroll-margin-top: var(--header);
+      scroll-margin-top: calc(var(--header) + 0.5rem);
     }
   }
 }
@@ -187,7 +188,7 @@ table {
   }
 
   .under-figure {
-    scroll-margin-top: var(--header);
+    scroll-margin-top: calc(var(--header) + 0.5rem);
   }
 }
 
@@ -390,8 +391,10 @@ html:has(dialog[open]) .index-tabs {
     }
 
     /* The balloons on a figure land in number order. They are centred with
-       `transform`, so only `scale` may move them. */
+       `transform`, so only `scale` may move them. It applies outside that
+       translate, so it grows from the corner, which is where the centre lands. */
     .figure .pin {
+      transform-origin: 0 0;
       animation: scroll-pin linear both;
       animation-timeline: --figure;
       animation-range: entry calc(25vh + var(--i) * 7vh) entry calc(35vh + var(--i) * 7vh);
@@ -402,6 +405,12 @@ html:has(dialog[open]) .index-tabs {
       animation: scroll-rise linear both;
       animation-timeline: view();
       animation-range: entry 0vh entry 35vh;
+    }
+
+    /* Keyboard focus shows its block finished. Not :focus-within: a mouse press
+       would move the link from under the pointer and lose the click. */
+    :is(.reveal, .reveal-row > *):is(:focus-visible, :has(:focus-visible)) {
+      animation: none;
     }
   }
 }

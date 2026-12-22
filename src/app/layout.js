@@ -1,20 +1,11 @@
 import './globals.css';
-import { Archivo, Noto_Kufi_Arabic } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/siteConfig';
 
 const archivo = Archivo({
   subsets: ['latin'],
   axes: ['wdth'],
   variable: '--font-sans',
-  display: 'swap',
-});
-
-// One word in the footer: a single weight, fetched only when the text needs it.
-const kufi = Noto_Kufi_Arabic({
-  subsets: ['arabic'],
-  weight: '400',
-  preload: false,
-  variable: '--font-arabic',
   display: 'swap',
 });
 
@@ -85,8 +76,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${archivo.variable} ${kufi.variable} font-sans`}>
+      <body className={`${archivo.variable} font-sans`}>
         {children}
       </body>
     </html>

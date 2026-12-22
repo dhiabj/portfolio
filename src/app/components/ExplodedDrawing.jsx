@@ -1,4 +1,5 @@
 import React from 'react';
+import Balloon from './Balloon';
 
 // Plate side tints exist only inside this drawing; every other colour is a token.
 const SIDE_LIGHT = '#C9D2F2';
@@ -32,12 +33,6 @@ export const PARTS = [
   { name: 'The server', note: 'OVH VPS, Docker' },
 ];
 
-export const Balloon = ({ n }) => (
-  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-signal text-sm font-extrabold text-ink">
-    {n}
-  </span>
-);
-
 // Small screens have no printed labels on the drawing, so it gets a key.
 export const PartsKey = ({ className = '' }) => (
   <ol
@@ -55,10 +50,10 @@ export const PartsKey = ({ className = '' }) => (
   </ol>
 );
 
-export const Caption = ({ className = '' }) => (
+export const Caption = ({ className = '', linkClassName = '' }) => (
   <figcaption className={`text-sm ${className}`}>
     <strong className="font-extrabold">Fig. 1</strong> Sarrafli, a system of mine, taken apart. It is live at{' '}
-    <a href="https://sarrafli.net/" target="_blank" rel="noopener" className="font-bold underline">
+    <a href="https://sarrafli.net/" target="_blank" rel="noopener" className={`font-bold underline ${linkClassName}`}>
       sarrafli.net
     </a>
     .
@@ -156,7 +151,8 @@ const Envelope = () => (
  * Fig. 1: Sarrafli taken apart.
  * `lit` lists the part indexes being explained; `fault` is the failure
  * walkthrough stage (-1 at rest). `compact` is the pinned small-screen cut,
- * with bigger balloons and no printed labels.
+ * with bigger balloons and no printed labels. It never comes apart, so
+ * `open` has no effect on it.
  */
 const ExplodedDrawing = ({ open, compact = false, lit = [], fault = -1, className = '' }) => {
   const full = compact ? COMPACT : OPEN;

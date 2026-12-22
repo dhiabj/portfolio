@@ -1,6 +1,7 @@
 'use client';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import ExplodedDrawing, { Balloon, Caption, PARTS, PartsKey } from './ExplodedDrawing';
+import Balloon from './Balloon';
+import ExplodedDrawing, { Caption, PARTS, PartsKey } from './ExplodedDrawing';
 import useCurrentBlock from './useCurrentBlock';
 
 const STAGE_MS = 1500;
@@ -104,7 +105,7 @@ const Troubleshooting = ({ fault, onBreak }) => {
 const HowItWorks = ({ titleId }) => {
   const [fault, setFault] = useState(-1);
   const [wide, setWide] = useState(true);
-  // The drawing arrives closed and comes apart once the sheet is in place.
+  // The wide drawing arrives closed and comes apart once the sheet is in place.
   const [apart, setApart] = useState(false);
   const blocks = useRef([]);
   const getBlocks = useCallback(() => blocks.current, []);
@@ -155,7 +156,6 @@ const HowItWorks = ({ titleId }) => {
             <div className="pinned-figure sticky top-[var(--header)] z-10 -mx-[var(--gutter)] border-b-2 border-paper bg-cobalt px-[var(--gutter)] py-2 lg:static lg:mx-0 lg:border-b-0 lg:px-0 lg:py-0 lg:pr-[30%]">
               {/* CSS picks one of the two cuts. */}
               <ExplodedDrawing
-                open={apart}
                 compact
                 lit={lit}
                 fault={shownFault}
@@ -168,7 +168,7 @@ const HowItWorks = ({ titleId }) => {
                 className="mx-auto hidden h-auto max-h-[calc(100svh-var(--header)-6rem)] w-full lg:block"
               />
             </div>
-            <Caption className="mt-2 lg:mt-5 lg:border-t lg:border-paper lg:pt-3" />
+            <Caption className="mt-2 lg:mt-5 lg:border-t lg:border-paper lg:pt-3" linkClassName="under-figure" />
           </figure>
         </div>
 

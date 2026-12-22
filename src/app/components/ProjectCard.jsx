@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowUpRightIcon } from '@heroicons/react/24/solid';
+import Balloon from './Balloon';
 
 const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
@@ -26,14 +27,6 @@ const Row = ({ label, children }) => (
     <dt className="font-bold">{label}</dt>
     <dd>{children}</dd>
   </div>
-);
-
-const Balloon = ({ n, className = '', style }) => (
-  <span
-    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-signal text-xs font-extrabold text-ink sm:h-7 sm:w-7 ${className}`}
-    style={style}>
-    {n}
-  </span>
 );
 
 // Every project is drawn the same way and at the same scale, so they compare.
@@ -62,6 +55,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
               <Balloon
                 key={label}
                 n={i + 1}
+                size="small"
                 className="pin absolute -translate-x-1/2 -translate-y-1/2"
                 style={{ left: `${x}%`, top: `${y}%`, '--i': i }}
               />
@@ -71,7 +65,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
         <ol className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           {callouts.map(([, , label], i) => (
             <li key={label} className="flex items-center gap-2">
-              <Balloon n={i + 1} />
+              <Balloon n={i + 1} size="small" />
               {label}
             </li>
           ))}
