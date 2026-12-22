@@ -27,11 +27,12 @@ Single-page personal portfolio built with Next.js 13 (App Router) + Tailwind CSS
 
 - `src/app/page.js` composes the whole site as one page: `Navbar`, then `HeroSection` (the cover), `ProjectsSection`, `ServicesSection`, `AboutSection`, `EmailSection`, then `Footer`. There is no routing beyond this single page.
 - `src/app/layout.js` sets global metadata (title template/description/keywords for SEO) and loads two Google fonts as CSS variables (`Archivo` with its width axis as `--font-sans`, `Noto_Kufi_Arabic` as `--font-arabic`).
-- `src/app/components/` holds all UI components. `HeroSection` is the cobalt cover: the name, a short intro paragraph (no location), the buttons, and a "Technical Skills" plate (the `KEY` array in `HeroSection.jsx`, a short list of the tools used most; the full list lives in `AboutSection.jsx`). `SectionTitle` is the numbered chapter heading.
+- `src/app/components/` holds all UI components. `HeroSection` is the cobalt cover with a closed `ExplodedDrawing` (Sarrafli in six layers). `SarrafliSheet` is the button on the Sarrafli figure and the full-page `<dialog>` it opens; inside it `HowItWorks` keeps the drawing sticky while the explanation scrolls and runs the "Break one source" walkthrough. `SectionTitle` is the numbered chapter heading.
 - Content is hardcoded as JS data literals inside components rather than pulled from a CMS or JSON files. To add/edit a project, service, skill, or credential, edit these arrays directly:
-  - `ProjectsSection.jsx`: `projectsData` array (`slug`, `title`, `kind`, `description`, `image`, `previewUrl`, optional `gitUrl`, `skills`). Order sets the figure numbers (Fig. 1 onward).
+  - `ProjectsSection.jsx`: `projectsData` array (`slug`, `title`, `kind`, `description`, `image`, `previewUrl`, optional `gitUrl`, `skills`). Order sets the figure numbers (Fig. 2 onward; Fig. 1 is the drawing).
   - `ServicesSection.jsx`: `SERVICES`; each service links to the project (by `slug`) that proves it, and names its figure number by hand.
   - `AboutSection.jsx`: `SKILL_GROUPS`, `CERTIFICATIONS`, and `EDUCATION`.
+  - `HowItWorks.jsx` / `ExplodedDrawing.jsx`: `STEPS`, `FAULTS`, `TROUBLES`, and `PARTS`.
   - `Navbar.jsx`: `SECTIONS` (header links and the index tabs on the right edge; the tab numbers must match each `SectionTitle`).
 
 ### Design system
@@ -39,9 +40,10 @@ Single-page personal portfolio built with Next.js 13 (App Router) + Tailwind CSS
 The visual identity is a printed consumer owner's manual; the site is light only (`color-scheme: light`). `DESIGN.md` is the full record.
 
 - Palette lives in `tailwind.config.js` under `theme.extend.colors`: `paper`, `shade`, `ink`, `muted`, `rule`, `cobalt`, and `signal`. `signal` yellow is for callouts and cautions only.
-- `src/app/globals.css` defines the recurring devices: `.head`, `.subhead`, `.numeral` (width-axis type), `.btn` variants, `.hit` (finger-sized target for a text link), `.on-cobalt` focus and selection colours, and a `prefers-reduced-motion` reset.
+- `src/app/globals.css` defines the recurring devices: `.head`, `.subhead`, `.numeral` (width-axis type), `.btn` variants, `.hit` (finger-sized target for a text link), `.under-figure` (scroll margin below the pinned drawing), `.sheet` (the full-page dialog), `.on-cobalt` focus and selection colours, the drawing's `.layer` motion, and a `prefers-reduced-motion` reset.
 - Breakpoints are in rem (`theme.screens`), so large text gets the narrow layout. Keep any new media query in rem too.
-- Motion is minimal and CSS only; the `prefers-reduced-motion` reset covers it.
+- The cover and `HowItWorks` each render two cuts of `ExplodedDrawing` (compact and wide) and CSS shows one. `useCurrentBlock` listens in the capture phase so it also follows scrolling inside the sheet. The top plate loads `/_next/image?url=%2Fimages%2Fprojects%2F3.png&w=750&q=75`; update it if that screenshot is renamed.
+- Motion is CSS only: the drawing's layers move straight up and down as the reader advances.
 
 ### Contact form
 

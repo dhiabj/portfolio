@@ -23,11 +23,12 @@ export default function useCurrentBlock(getNodes, line) {
     };
 
     measure();
-    window.addEventListener('scroll', schedule, { passive: true });
+    // Capture, so scrolling inside the full-page sheet is heard too.
+    window.addEventListener('scroll', schedule, { passive: true, capture: true });
     window.addEventListener('resize', schedule);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('scroll', schedule, { capture: true });
       window.removeEventListener('resize', schedule);
     };
   }, [getNodes, line]);

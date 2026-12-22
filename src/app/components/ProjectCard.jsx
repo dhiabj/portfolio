@@ -37,7 +37,7 @@ const Balloon = ({ n, className = '', style }) => (
 );
 
 // Every project is drawn the same way and at the same scale, so they compare.
-const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, gitUrl, skills, previewUrl }) => {
+const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, gitUrl, skills, previewUrl, host, action }) => {
   return (
     <article
       id={slug}
@@ -88,6 +88,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
         <dl className="mt-5 border-t border-rule text-sm">
           <Row label="Type">{kind}</Row>
           <Row label="Built with">{skills.join(', ')}</Row>
+          {host && <Row label="Hosted on">{host}</Row>}
           <Row label="Live at">
             <Reference url={previewUrl} />
           </Row>
@@ -97,6 +98,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
             </Row>
           )}
         </dl>
+        {action && <div className="mt-6">{action}</div>}
       </div>
     </article>
   );

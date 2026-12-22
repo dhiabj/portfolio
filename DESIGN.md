@@ -132,10 +132,10 @@ Pages are white with black ink. Cobalt is the cover stock and fills whole bands 
 A printed palette: paper, ink and one cobalt spot colour, with a yellow marker held back for pointing.
 
 ### Primary
-- **Cover Cobalt** (cobalt): The cover, the contact chapter, primary buttons on paper, text links on paper, the filled part of each pictogram, focus rings, selection, caret and scrollbar.
+- **Cover Cobalt** (cobalt): The cover, the Sarrafli sheet, the contact chapter, primary buttons on paper, text links on paper, the filled part of each pictogram, focus rings, selection, caret and scrollbar.
 
 ### Secondary
-- **Callout Yellow** (signal): Numbered balloons, caution triangles, and the marked Claude Code sentence in About. Always carries ink on top.
+- **Callout Yellow** (signal): Numbered balloons, caution triangles, the drawing layer under discussion, the failed source, the active troubleshooting row, and the marked Claude Code sentence in About. Always carries ink on top.
 
 ### Neutral
 - **Page White** (paper): Page ground, reply card, tables set on cobalt, and all type on cobalt or ink.
@@ -147,7 +147,7 @@ A printed palette: paper, ink and one cobalt spot colour, with a yellow marker h
 ### Named Rules
 **The Pointing Yellow Rule.** Yellow marks the thing being referred to or warned about. It is never a decorative fill, a section ground or a button.
 
-**The Spot Colour Rule.** Cobalt is a flat spot ink: a whole band or a single functional mark. On a cobalt band, type, rules and focus rings switch to white.
+**The Spot Colour Rule.** Cobalt is a flat spot ink: a whole band or a single functional mark. Its only tints are the pale plate sides inside the exploded drawing. On a cobalt band, type, rules and focus rings switch to white.
 
 ## Typography
 
@@ -161,7 +161,7 @@ A printed palette: paper, ink and one cobalt spot colour, with a yellow marker h
 - **Display** (800, wdth 116): The name on the cover.
 - **Numeral** (900, wdth 64): Chapter numbers set at poster size beside the chapter title. The same cut, small, numbers the index tabs and contents menu.
 - **Headline** (750, wdth 112): Chapter titles, the back-cover name, the sent confirmation. Chapter titles hold to about 20ch.
-- **Title** (700, wdth 110): Figure names, service names, table headings.
+- **Title** (700, wdth 110): Steps, figure names, service names, table headings, the cover promise.
 - **Body** (400, 1.125rem, 1.625): Explanations, held to 40 to 62ch. Dense records (project descriptions, tables) drop to 1rem or 0.875rem.
 - **Label** (700, 0.875rem): Field labels, key terms, figure numbers (800). Sentence case, normal tracking.
 
@@ -176,15 +176,15 @@ A centred page of 1320px maximum with gutters of 20px, 32px from 640px and 56px 
 
 Breakpoints are set in rem (the pixel widths here assume 16px text), so a reader with large text gets the narrow layout, as with zoom. Gutters and the smallest display sizes are also capped by viewport width.
 
-Content is laid out like a document: project figures one per row, from 1024px with the figure at seven twelfths and its details beside it (48px column gap, 96px between rows), full-width ruled rows, and two-column definition tables with a fixed term column. Chapter grounds alternate to mark parts of the manual: cobalt for the cover and chapter 1, white for the reference chapters, cobalt for contact, ink for the back cover.
+Content is laid out like a document: project figures one per row, from 1024px with the figure at seven twelfths and its details beside it (48px column gap, 96px between rows), full-width ruled rows, and two-column definition tables with a fixed term column. Chapter grounds alternate to mark parts of the manual: cobalt for the cover, white for the reference chapters, cobalt for contact, ink for the back cover.
 
-A 64px sticky header carries a 2px ink underline. From 1024px, index tabs sit fixed on the right page edge, and the cover fills the first screen in two columns: the name and intro on the left, and a white "Technical Skills" plate on the right: a 2px ink border, a title, and ruled term and value rows. Below 1024px, the tabs become a Contents menu.
+A 64px sticky header carries a 2px ink underline. From 1024px, index tabs sit fixed on the right page edge, and the cover splits into two near-equal columns, text and closed drawing. The Sarrafli sheet uses the same columns with the figure pinned while the text scrolls past it. Below 1024px, the tabs become a Contents menu, the cover drawing carries a two-column key, the sheet's drawing (without its caption) pins under the header at 30svh, and its printed labels move into a two-column key. On narrow screens 500px tall or less (31.25rem), such as a phone on its side or one with very large text, the drawing does not pin and is drawn at 75svh.
 
 ## Elevation & Depth
 
 Flat. There are no box shadows. Layering is shown by 2px ink borders, 1px hairlines, a shade mount around screenshots, and solid ground changes. Overlap occurs only where something is pinned (header, tabs, figure), and each pinned surface has an opaque fill.
 
-Depth, where it appears, is drawn flat, never lit or blurred.
+The exploded drawing is the exception that proves it: its depth is drawn, as isometric plates with two flat side tints and ink outlines, never lit or blurred.
 
 ### Named Rules
 **The Printed Page Rule.** If an effect could not be printed in flat inks, it does not belong.
@@ -193,7 +193,7 @@ Depth, where it appears, is drawn flat, never lit or blurred.
 
 Near-square. Buttons, fields, the reply card and table boxes take a 3px corner. Screenshot mounts are fully square. Index tabs round only their outer (left) corners at 8px and drop the right border so they read as cut into the page edge. Circles are reserved for balloons and the sent-confirmation mark.
 
-Line weight carries hierarchy: 2px for structure and controls, 1px for rows. Dashed lines mean paper behaviour or assembly: the reply card's tear-off perforation.
+Line weight carries hierarchy: 2px for structure and controls, 1px for rows. Dashed lines mean paper behaviour or assembly: the reply card's tear-off perforation and the drawing's alignment guides.
 
 ## Components
 
@@ -225,11 +225,17 @@ A white header with the name in the wide cut, a hairline-divided running title (
 
 Because the index tabs cross white, cobalt and ink grounds, their focus ring is drawn inside the tab: cobalt on a paper tab, white on the current one, and a focused tab pulls out. A "Skip to content" button appears on first focus.
 
+### Full-page Sheet
+A side chapter opened from a figure ("See how Sarrafli works"). A native modal dialog filling the screen on cobalt, with a sticky 64px white bar holding Sarrafli's own logo (the one place its brand colour appears outside a screenshot), its name and a bordered Close button. It slides up over 0.45s, then the drawing comes apart. Escape and Close both return to the button; the page behind does not scroll.
+
 ### Reply Card
 The contact form as a tear-off card: white on the cobalt band, a scissors drawing and title above a 2px dashed line, fields below.
 
 ### Pictograms
 Drawn on a 56 unit grid with a 2.5 unit ink stroke, round joins, and exactly one part filled cobalt. Small utility arrows, menu, close and check marks are solid Heroicons.
+
+### Exploded Drawing
+Six isometric plates that move only vertically, joined by dashed guides, each with a leader line, balloon and two-line label. Labels are 22 and 18 drawing units, raised to 24 and 20 on desktop screens 640px tall or less. The plate under discussion fills yellow, with darker yellow sides. Plate sides at rest use two pale cobalt tints local to the drawing. Separation eases over 0.8s with `cubic-bezier(0.16, 1, 0.3, 1)`. Motion explains a mechanism (coming apart, retrying, an alert arriving); reduced-motion preference collapses it.
 
 ## Do's and Don'ts
 
@@ -239,7 +245,7 @@ Drawn on a 56 unit grid with a 2.5 unit ink stroke, round joins, and exactly one
 - **Do** number figures in one sequence and cite them by number.
 - **Do** keep yellow to balloons, cautions and the item being referred to.
 - **Do** switch type, rules and focus rings to white on cobalt, and restore cobalt focus on white cards inside it.
-- **Do** write in plain sentences.
+- **Do** write in plain sentences, and say when a drawing is an illustration and not a live feed.
 
 ### Don't:
 - **Don't** add a dark mode or terminal styling.

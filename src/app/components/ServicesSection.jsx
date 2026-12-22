@@ -7,7 +7,7 @@ const SERVICES = [
   {
     name: 'Company websites',
     body: 'A public site for your business, built from reusable, type-safe components with automated tests.',
-    proof: ['Fig. 2, Sparkling', '#sparkling'],
+    proof: ['Fig. 3, Sparkling', '#sparkling'],
     icon: (
       <>
         <rect x="6" y="10" width="44" height="36" />
@@ -20,7 +20,7 @@ const SERVICES = [
   {
     name: 'Web apps and APIs',
     body: 'The screens and the back end behind them: sign-in, email, databases and the API in between.',
-    proof: ['Fig. 3, CodeSensei', '#codesensei'],
+    proof: ['Fig. 4, CodeSensei', '#codesensei'],
     icon: (
       <>
         <rect x="6" y="8" width="26" height="20" />
@@ -32,7 +32,7 @@ const SERVICES = [
   {
     name: 'Data pipelines',
     body: 'Information collected from other sites on a timetable, with retries and an email when something fails.',
-    proof: ['Fig. 1, Sarrafli', '#sarrafli'],
+    proof: ['Fig. 2, Sarrafli', '#sarrafli'],
     icon: (
       <>
         <circle cx="28" cy="28" r="20" />
@@ -44,7 +44,7 @@ const SERVICES = [
   {
     name: 'Multilingual interfaces',
     body: 'French, English and Arabic in one product, including right-to-left layouts.',
-    proof: ['Fig. 1, Sarrafli', '#sarrafli'],
+    proof: ['Fig. 2, Sarrafli', '#sarrafli'],
     icon: (
       <>
         <path d="M6 8h30v22H18l-8 8v-8H6Z" />
@@ -55,7 +55,7 @@ const SERVICES = [
   {
     name: 'AI features',
     body: 'A language model doing a useful job inside your product, such as reviewing code.',
-    proof: ['Fig. 3, CodeSensei', '#codesensei'],
+    proof: ['Fig. 4, CodeSensei', '#codesensei'],
     icon: (
       <>
         <path d="M24 8l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" />

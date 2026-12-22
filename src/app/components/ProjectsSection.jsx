@@ -1,6 +1,7 @@
 import React from 'react';
 import ProjectCard from './ProjectCard';
 import SectionTitle from './SectionTitle';
+import SarrafliSheet from './SarrafliSheet';
 
 const projectsData = [
   {
@@ -8,13 +9,14 @@ const projectsData = [
     title: 'Sarrafli',
     kind: 'Data platform',
     description:
-      "Shows today's exchange rates from 14 Tunisian banks and the Central Bank of Tunisia, in French, English and Arabic. It collects them on a schedule, tries again when a source fails, and sends an email if it still cannot.",
+      "Shows today's exchange rates from 14 Tunisian banks, the Central Bank of Tunisia and La Poste Tunisienne, in French, English and Arabic. It collects them on a schedule, tries again when a source fails, and sends an email if it still cannot.",
     callouts: [
       [36, 33, 'The best rate today'],
       [70, 34, 'Currency converter'],
       [82, 9, 'Three languages'],
     ],
     image: '/images/projects/3.png',
+    host: 'OVH VPS',
     previewUrl: 'https://sarrafli.net/',
     skills: ['Next.js', 'FastAPI', 'MongoDB', 'APScheduler', 'next-intl', 'Untitled UI', 'Docker', 'Playwright'],
   },
@@ -55,10 +57,16 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="scroll-mt-16 py-20 lg:py-28">
       <div className="wrap">
-        <SectionTitle n={1}>My work.</SectionTitle>
+        <SectionTitle n={1}>Systems currently in production.</SectionTitle>
         <div className="mt-12 flex flex-col gap-20 lg:mt-16 lg:gap-24">
           {projectsData.map((project, index) => (
-            <ProjectCard key={project.slug} {...project} figure={index + 1} />
+            // Fig. 1 is the exploded drawing, so projects start at 2.
+            <ProjectCard
+              key={project.slug}
+              {...project}
+              figure={index + 2}
+              action={project.slug === 'sarrafli' ? <SarrafliSheet /> : undefined}
+            />
           ))}
         </div>
       </div>
