@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/app/**/*.{js,ts,jsx,tsx,mdx}'],
+  // Hover styles only where there is a pointer to hover with, so none stick after a tap.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     // In rem, so a reader with large text gets the narrow layout, as with zoom.
     screens: {

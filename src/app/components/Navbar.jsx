@@ -80,7 +80,7 @@ const Navbar = () => {
                 <a
                   href={`#${id}`}
                   aria-current={isOpen ? 'location' : undefined}
-                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/4))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-transform duration-200 focus-visible:translate-x-0 focus-visible:[outline-offset:-6px] ${isOpen ? 'translate-x-0 bg-ink text-paper focus-visible:outline-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
+                  className={`flex h-[min(7.7rem,calc((100svh-5rem)/4))] w-[3.25rem] flex-col items-center gap-1 overflow-hidden rounded-l-lg border-2 border-r-0 border-ink py-1 transition-transform duration-200 ease-[var(--ease-out)] focus-visible:translate-x-0 focus-visible:[outline-offset:-6px] ${isOpen ? 'translate-x-0 bg-ink text-paper focus-visible:outline-paper' : 'translate-x-2 bg-paper text-ink hover:translate-x-0'}`}>
                   <span className="text-[length:min(1.5rem,3.4svh)] font-black leading-none" style={{ fontVariationSettings: "'wdth' 64" }}>
                     {n}
                   </span>
@@ -97,14 +97,14 @@ const Navbar = () => {
           aria-expanded={menu}
           aria-controls="contents-menu"
           onClick={() => setMenu((v) => !v)}
-          className="my-auto flex h-11 min-w-[2.75rem] shrink-0 items-center justify-center gap-2 rounded-[3px] border-2 border-ink px-3 text-sm font-bold lg:hidden">
+          className="btn-frame my-auto min-w-[2.75rem] lg:hidden">
           {menu ? <XMarkIcon className="h-5 w-5" aria-hidden="true" /> : <Bars2Icon className="h-5 w-5" aria-hidden="true" />}
           <span className="header-label">Contents</span>
         </button>
       </nav>
 
       {menu && (
-        <ul id="contents-menu" className="wrap max-h-[calc(100svh-var(--header))] overflow-y-auto overscroll-contain border-t-2 border-ink pb-3 lg:hidden">
+        <ul id="contents-menu" className="menu-in wrap absolute inset-x-0 top-full max-h-[calc(100svh-var(--header))] overflow-y-auto overscroll-contain border-y-2 border-ink bg-paper pb-3 lg:hidden">
           {SECTIONS.map(({ n, title, id }) => (
             <li key={id} className="border-b border-rule">
               <a href={`#${id}`} onClick={() => setMenu(false)} className="flex items-baseline gap-4 py-3 text-lg font-bold">

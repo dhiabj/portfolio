@@ -114,7 +114,18 @@ table {
 
   .btn {
     @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-[3px] border-2 px-6 text-base font-bold;
-    transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+    transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.16s var(--ease-out);
+  }
+
+  /* The bordered header controls: Contents and the sheet's Close. */
+  .btn-frame {
+    @apply flex h-11 shrink-0 items-center justify-center gap-2 rounded-[3px] border-2 border-ink px-3 text-sm font-bold hover:bg-ink hover:text-paper;
+    transition: background-color 0.18s, color 0.18s, transform 0.16s var(--ease-out);
+  }
+
+  /* Every button gives a little when pressed, except while it is busy. */
+  :is(.btn, .btn-frame):not([aria-disabled='true'], :disabled):active {
+    transform: scale(0.98);
   }
 
   .btn-paper {
@@ -227,6 +238,18 @@ html:has(dialog[open]) {
   }
 }
 
+/* The small-screen contents list drops from the header. */
+.menu-in {
+  animation: menu-in 0.18s var(--ease-out);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
 /* The exploded drawing: layers only ever move straight up and down, so the
    figure stays registered while it comes apart. */
 .layer {
@@ -256,15 +279,47 @@ html:has(dialog[open]) {
 .pop-in {
   transform-box: fill-box;
   transform-origin: 50% 50%;
-  animation: pop-in 0.45s var(--ease-out) both;
+  animation: pop-in 0.3s var(--ease-out) both;
 }
 
 @keyframes pop-in {
   from {
-    transform: scale(0.6) translateY(14px);
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
   }
-  to {
-    transform: scale(1) translateY(0);
+}
+
+/* The cover's entrance, once on load. The text rises, the plates lift off the
+   server, then the callouts appear, once there is room for them. Fills are
+   backwards only, so nothing holds on to a transform afterwards. */
+.cover-in .rise {
+  animation: rise 0.45s var(--ease-out) backwards;
+}
+
+.cover-in .layer {
+  animation: lift 0.8s var(--ease-out) backwards;
+}
+
+.cover-in :is(.callout, .guide) {
+  animation: appear 0.35s ease 0.3s backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: var(--from);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
@@ -273,6 +328,7 @@ html:has(dialog[open]) {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;

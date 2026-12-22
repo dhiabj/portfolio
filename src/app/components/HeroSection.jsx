@@ -3,7 +3,7 @@ import ExplodedDrawing, { Caption, PartsKey } from './ExplodedDrawing';
 
 const HeroSection = () => {
   return (
-    <div className="on-cobalt bg-cobalt text-paper">
+    <div className="cover-in on-cobalt bg-cobalt text-paper">
       <div className="wrap lg:grid lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)] lg:gap-x-12">
         <div className="flex flex-col justify-center pb-8 pt-10 lg:py-8">
           <h1
@@ -13,12 +13,12 @@ const HeroSection = () => {
             <br />
             Bejaoui
           </h1>
-          <p className="subhead mt-6 max-w-[18ch] border-t-2 border-paper pt-5">
+          <p className="rise subhead mt-6 max-w-[18ch] border-t-2 border-paper pt-5">
             I build software that stays running.
           </p>
-          <p className="mt-4 max-w-[46ch] text-lg">Fullstack and systems engineer. I build web apps, APIs and the data pipelines behind them.</p>
+          <p className="rise mt-4 max-w-[46ch] text-lg [animation-delay:50ms]">Fullstack and systems engineer. I build web apps, APIs and the data pipelines behind them.</p>
 
-          <div className="mt-7 flex flex-wrap gap-4">
+          <div className="rise mt-7 flex flex-wrap gap-4 [animation-delay:90ms]">
             <a href="#projects" className="btn btn-paper">
               See the work
             </a>
@@ -27,7 +27,7 @@ const HeroSection = () => {
             </a>
           </div>
 
-          <p className="mt-7">
+          <p className="rise mt-7 [animation-delay:130ms]">
             <a href="#contact" className="hit font-bold underline">
               Available for work
             </a>

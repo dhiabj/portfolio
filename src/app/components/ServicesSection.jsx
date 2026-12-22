@@ -67,7 +67,7 @@ const SERVICES = [
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="scroll-mt-16 pb-20 lg:pb-28">
+    <section id="services" className="scroll-mt-16 py-20 lg:py-28">
       <div className="wrap">
         <SectionTitle n={2}>What I can build for you.</SectionTitle>
 

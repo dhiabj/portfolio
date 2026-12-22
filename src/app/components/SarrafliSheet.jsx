@@ -16,6 +16,24 @@ const SarrafliSheet = () => {
     dialog.current.scrollTop = 0;
   }, [open]);
 
+  // A tapped Close slides the sheet back down. From the keyboard (Escape, or a
+  // click with no pointer) it closes at once.
+  const close = ({ detail }) => {
+    const sheet = dialog.current;
+    if (!detail || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sheet.close();
+      return;
+    }
+    const exit = sheet.animate(
+      { opacity: 0, transform: 'translateY(2.5rem)' },
+      { duration: 200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+    );
+    exit.onfinish = () => {
+      sheet.close();
+      exit.cancel();
+    };
+  };
+
   return (
     <>
       <button type="button" aria-haspopup="dialog" className="btn btn-cobalt" onClick={() => setOpen(true)}>
@@ -38,8 +56,8 @@ const SarrafliSheet = () => {
                 </span>
                 <button
                   type="button"
-                  onClick={() => dialog.current.close()}
-                  className="flex h-11 shrink-0 items-center gap-2 rounded-[3px] border-2 border-ink px-3 text-sm font-bold">
+                  onClick={close}
+                  className="btn-frame">
                   <XMarkIcon className="h-5 w-5" aria-hidden="true" />
                   Close
                 </button>

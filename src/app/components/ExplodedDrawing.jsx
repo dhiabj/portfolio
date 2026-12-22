@@ -178,7 +178,14 @@ const ExplodedDrawing = ({ open, compact = false, lit = [], fault = -1, classNam
         const thickness = i === 5 ? 28 : 12;
         const isLit = lit.includes(i);
         return (
-          <g key={part.name} className="layer" style={{ transform: `translateY(${base + i * gap}px)` }}>
+          <g
+            key={part.name}
+            className="layer"
+            style={{
+              transform: `translateY(${base + i * gap}px)`,
+              // Where the cover's entrance starts: half closed, the server already in place.
+              '--from': `translateY(${base + i * gap + ((5 - i) * gap) / 2}px)`,
+            }}>
             {/* Assembly lines: where this layer's outer corners drop onto the next. */}
             {i < 5 &&
               [LEFT, RIGHT].map(([x, y]) => {
@@ -212,28 +219,30 @@ const ExplodedDrawing = ({ open, compact = false, lit = [], fault = -1, classNam
             </g>
 
             {/* Callout: leader line, numbered balloon, label */}
-            <path d={`M${RIGHT[0] + 4} ${RIGHT[1]}H440`} className="stroke-paper" strokeWidth="1.5" />
-            <circle cx={RIGHT[0] + 4} cy={RIGHT[1]} r="3.5" className="fill-paper" />
-            <circle cx={440 + radius} cy={RIGHT[1]} r={radius} className="fill-signal stroke-ink" strokeWidth="2" />
-            <text
-              x={440 + radius}
-              y={RIGHT[1] + radius * 0.38}
-              textAnchor="middle"
-              fontSize={radius * 1.12}
-              fontWeight="800"
-              className="fill-ink">
-              {i + 1}
-            </text>
-            {!compact && (
-              <g className="fill-paper">
-                <text x="482" y={RIGHT[1] - 3} fontSize="22" fontWeight="750" className="fig-name">
-                  {part.name}
-                </text>
-                <text x="482" y={RIGHT[1] + 20} fontSize="18" className="fig-note">
-                  {part.note}
-                </text>
-              </g>
-            )}
+            <g className="callout">
+              <path d={`M${RIGHT[0] + 4} ${RIGHT[1]}H440`} className="stroke-paper" strokeWidth="1.5" />
+              <circle cx={RIGHT[0] + 4} cy={RIGHT[1]} r="3.5" className="fill-paper" />
+              <circle cx={440 + radius} cy={RIGHT[1]} r={radius} className="fill-signal stroke-ink" strokeWidth="2" />
+              <text
+                x={440 + radius}
+                y={RIGHT[1] + radius * 0.38}
+                textAnchor="middle"
+                fontSize={radius * 1.12}
+                fontWeight="800"
+                className="fill-ink">
+                {i + 1}
+              </text>
+              {!compact && (
+                <g className="fill-paper">
+                  <text x="482" y={RIGHT[1] - 3} fontSize="22" fontWeight="750" className="fig-name">
+                    {part.name}
+                  </text>
+                  <text x="482" y={RIGHT[1] + 20} fontSize="18" className="fig-note">
+                    {part.note}
+                  </text>
+                </g>
+              )}
+            </g>
           </g>
         );
       })}
