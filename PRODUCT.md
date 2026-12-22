@@ -40,7 +40,7 @@ Trilingual environment (FR/EN/AR) reflected in shipped work (Sarrafli is FR/EN/A
 
 - Three real, deployed projects with live preview URLs: Sarrafli (FX data platform), Sparkling (company site), and CodeSensei (AI code review tool, the one with a public repo).
 - Real certifications (AWS Certified Cloud Practitioner, December 2026, valid to December 2029; Apollo Graph Developer, Associate, November 2026; Claude Code 101, Claude Code in Action, Introduction to Agent Skills, Introduction to Subagents, all Anthropic, 2026) and two real institutions (ESPRIT, ISSATM). Each certificate has a public verification page, linked from the Certification table.
-- Sarrafli tracks 14 Tunisian banks plus the Central Bank of Tunisia.
+- Sarrafli tracks 14 Tunisian banks, plus two institutions: the Central Bank of Tunisia and La Poste Tunisienne.
 - A real downloadable resume at `/resume.pdf`.
 - No testimonials, client quotes, press mentions, or usage/traffic metrics exist for any project. Future work must not fabricate these; the three listed projects and their true descriptions are the only evidence base until the user adds more.
 

@@ -23,12 +23,7 @@ const Footer = () => {
           </ul>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-sm">
-          <p>
-            Fullstack and systems engineer, Bizerte, Tunisia{' '}
-            <span lang="ar" dir="rtl" className="font-arabic">
-              بنزرت
-            </span>
-          </p>
+          <p>Fullstack and systems engineer.</p>
           <p>Speaks English, French and Arabic.</p>
           <p>Built and deployed by Dhia, © {new Date().getFullYear()}</p>
         </div>

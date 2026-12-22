@@ -17,6 +17,6 @@ Proof: three live projects, five services each tied to one of them, real certifi
 
 Constraints: single page, hardcoded content, plain language over developer styling. Work experience history and resume metrics are deliberately left out.
 
-Direction: printed consumer owner's manual (the rolled card, chosen after a riso build was set aside). Memorable moment: Sarrafli drawn in six layers that come apart as the reader scrolls, and "Break one source", which walks through retry and email alert in the same drawing.
+Direction: printed consumer owner's manual (the rolled card, chosen after a riso build was set aside). Memorable moment: Sarrafli drawn in six layers on the cover, then, in a full-page sheet opened from the Sarrafli figure, the layers coming apart and "Break one source", which walks through retry and email alert in the same drawing.
 
 Unresolved: service wording awaits the owner's confirmation.

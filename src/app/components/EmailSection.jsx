@@ -48,6 +48,8 @@ const Field = forwardRef(function Field({ id, label, error, as: Control = 'input
 
 const EmailSection = () => {
   const [submitState, setSubmitState] = useState('idle'); // 'idle' | 'success' | 'error'
+  // The form's height, which the confirmation keeps so the page does not jump.
+  const [formHeight, setFormHeight] = useState();
   const honeypot = useRef(null);
   const confirmation = useRef(null);
 
@@ -66,7 +68,8 @@ const EmailSection = () => {
     mode: 'onBlur',
   });
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (data, event) => {
+    const form = event.target;
     setSubmitState('idle');
     try {
       const response = await fetch('/api/send', {
@@ -77,6 +80,7 @@ const EmailSection = () => {
       const result = await response.json();
 
       if (response.ok && result.ok) {
+        setFormHeight(form.offsetHeight);
         setSubmitState('success');
         reset();
       } else {
@@ -90,7 +94,7 @@ const EmailSection = () => {
   return (
     <section id="contact" className="on-cobalt scroll-mt-16 bg-cobalt py-20 text-paper lg:py-28">
       <div className="wrap">
-        <SectionTitle n={4} tone="border-paper">
+        <SectionTitle n={4}>
           Let&apos;s build something that lasts.
         </SectionTitle>
 
@@ -116,7 +120,7 @@ const EmailSection = () => {
           </div>
 
           {/* The reply card at the back of the manual */}
-          <div className="on-paper rounded-[3px] bg-paper text-ink">
+          <div className="reveal on-paper rounded-[3px] bg-paper text-ink">
             <div className="flex items-center gap-3 border-b-2 border-dashed border-ink px-6 py-4 sm:px-9">
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <circle cx="6" cy="6" r="3" />
@@ -130,8 +134,11 @@ const EmailSection = () => {
 
             <div className="p-6 sm:p-9">
               {submitState === 'success' ? (
-                <div className="flex min-h-[24rem] flex-col items-start justify-center gap-4" role="status">
-                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-cobalt text-paper">
+                <div
+                  className="success-in flex flex-col items-start justify-center gap-4"
+                  style={{ minHeight: formHeight }}
+                  role="status">
+                  <span className="success-check flex h-20 w-20 items-center justify-center rounded-full bg-cobalt text-paper">
                     <CheckIcon className="h-10 w-10" aria-hidden="true" />
                   </span>
                   <p ref={confirmation} tabIndex={-1} className="head">

@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowUpRightIcon } from '@heroicons/react/24/solid';
+import Balloon from './Balloon';
 
 const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
@@ -28,28 +29,20 @@ const Row = ({ label, children }) => (
   </div>
 );
 
-const Balloon = ({ n, className = '', style }) => (
-  <span
-    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-signal text-xs font-extrabold text-ink sm:h-7 sm:w-7 ${className}`}
-    style={style}>
-    {n}
-  </span>
-);
-
 // Every project is drawn the same way and at the same scale, so they compare.
-const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, gitUrl, skills, previewUrl }) => {
+const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, gitUrl, skills, previewUrl, host, action }) => {
   return (
     <article
       id={slug}
       className="grid scroll-mt-24 items-start gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-      <div>
+      <div className="figure">
         <a
           href={previewUrl}
           target="_blank"
           rel="noopener"
           tabIndex={-1}
           aria-hidden="true"
-          className="block border-2 border-ink bg-shade p-3 sm:p-5">
+          className="block border-2 border-ink bg-shade p-3 transition-colors hover:border-cobalt active:bg-rule sm:p-5">
           <span className="relative block aspect-[16/10] border border-ink bg-paper">
             <Image
               src={image}
@@ -62,8 +55,9 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
               <Balloon
                 key={label}
                 n={i + 1}
-                className="absolute -translate-x-1/2 -translate-y-1/2"
-                style={{ left: `${x}%`, top: `${y}%` }}
+                size="small"
+                className="pin absolute -translate-x-1/2 -translate-y-1/2"
+                style={{ left: `${x}%`, top: `${y}%`, '--i': i }}
               />
             ))}
           </span>
@@ -71,7 +65,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
         <ol className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           {callouts.map(([, , label], i) => (
             <li key={label} className="flex items-center gap-2">
-              <Balloon n={i + 1} />
+              <Balloon n={i + 1} size="small" />
               {label}
             </li>
           ))}
@@ -88,6 +82,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
         <dl className="mt-5 border-t border-rule text-sm">
           <Row label="Type">{kind}</Row>
           <Row label="Built with">{skills.join(', ')}</Row>
+          {host && <Row label="Hosted on">{host}</Row>}
           <Row label="Live at">
             <Reference url={previewUrl} />
           </Row>
@@ -97,6 +92,7 @@ const ProjectCard = ({ figure, slug, image, title, kind, description, callouts, 
             </Row>
           )}
         </dl>
+        {action && <div className="mt-6">{action}</div>}
       </div>
     </article>
   );

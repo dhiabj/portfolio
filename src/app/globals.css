@@ -9,6 +9,7 @@
   --paper: theme('colors.paper');
   /* Side margin of the page, capped by width so large text keeps its room. */
   --gutter: min(1.25rem, 6.25vw);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --header: 4rem;
 }
 
@@ -67,8 +68,9 @@ a {
 }
 
 /* A focused control stops below the sticky header, outline included. Not
-   scroll-padding on html: that scrolls the page when a header control takes focus. */
-:is(main, footer) :is(a, button, input, textarea, [tabindex]) {
+   scroll-padding on html: that scrolls the page when a header control takes focus.
+   `:where` adds no specificity, so `.under-figure` can ask for more room. */
+:where(main, footer) :where(a, button, input, textarea, [tabindex]) {
   scroll-margin-top: calc(var(--header) + 0.5rem);
 }
 
@@ -113,7 +115,18 @@ table {
 
   .btn {
     @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-[3px] border-2 px-6 text-base font-bold;
-    transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+    transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.16s var(--ease-out);
+  }
+
+  /* The bordered header controls: Contents and the sheet's Close. */
+  .btn-frame {
+    @apply flex h-11 shrink-0 items-center justify-center gap-2 rounded-[3px] border-2 border-ink px-3 text-sm font-bold hover:bg-ink hover:text-paper;
+    transition: background-color 0.18s, color 0.18s, transform 0.16s var(--ease-out);
+  }
+
+  /* Every button gives a little when pressed, except while it is busy. */
+  :is(.btn, .btn-frame):not([aria-disabled='true'], :disabled):active {
+    transform: scale(0.98);
   }
 
   .btn-paper {
@@ -150,6 +163,44 @@ table {
     top: -0.625rem;
     bottom: -0.625rem;
   }
+
+  /* Anchored content below lg lands under the header and the pinned drawing. */
+  .under-figure {
+    scroll-margin-top: calc(var(--header) + 30svh + 2rem);
+  }
+
+  @media (min-width: 64rem) {
+    .under-figure {
+      scroll-margin-top: calc(var(--header) + 0.5rem);
+    }
+  }
+}
+
+/* Short, narrow screens (a phone on its side): the drawing scrolls with the
+   page instead of pinning, and is drawn larger. */
+@media (max-width: 63.99rem) and (max-height: 31.25rem) {
+  .pinned-figure {
+    position: static;
+  }
+
+  .pinned-drawing {
+    height: 75svh;
+  }
+
+  .under-figure {
+    scroll-margin-top: calc(var(--header) + 0.5rem);
+  }
+}
+
+/* Short laptop screens shrink the drawing, so its printed labels grow. */
+@media (min-width: 64rem) and (max-height: 40rem) {
+  .fig-name {
+    font-size: 24px;
+  }
+
+  .fig-note {
+    font-size: 20px;
+  }
 }
 
 /* With very large text there is no room for the word beside the menu icon;
@@ -172,13 +223,233 @@ table {
   }
 }
 
+/* The full-page sheet: the page behind holds still, and the sheet slides up. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Holding the page still removes its scrollbar; keep that room so nothing moves. */
+html:has(dialog[open]) body {
+  padding-right: var(--scrollbar, 0px);
+}
+
+html:has(dialog[open]) .index-tabs {
+  right: var(--scrollbar, 0px);
+}
+
+/* The sheet covers the page, so the default tint only flashes around its fade. */
+.sheet::backdrop {
+  background: transparent;
+}
+
+.sheet[open] {
+  animation: sheet-in 0.45s var(--ease-out);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+/* The small-screen contents list drops from the header. */
+.menu-in {
+  animation: menu-in 0.18s var(--ease-out);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* The sent confirmation takes the form's place. */
+.success-in {
+  animation: appear 0.3s var(--ease-out);
+}
+
+.success-check {
+  animation: check-in 0.3s var(--ease-out);
+}
+
+@keyframes check-in {
+  from {
+    transform: scale(0.9);
+  }
+}
+
+/* The exploded drawing: layers only ever move straight up and down, so the
+   figure stays registered while it comes apart. */
+.layer {
+  transition: transform 0.8s var(--ease-out);
+}
+
+.guide {
+  transition: d 0.8s var(--ease-out);
+}
+
+.layer-face {
+  transition: fill 0.25s;
+}
+
+.spin-retry {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  /* Two whole turns in the 1.5s retry stage, so it stops where it started. */
+  animation: spin 0.75s linear 2;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pop-in {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pop-in 0.3s var(--ease-out) both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+}
+
+/* The cover's entrance, once on load. The text rises, the plates lift off the
+   server, then the callouts appear, once there is room for them. Fills are
+   backwards only, so nothing holds on to a transform afterwards. */
+.cover-in .rise {
+  animation: rise 0.45s var(--ease-out) backwards;
+}
+
+.cover-in .layer {
+  animation: lift 0.8s var(--ease-out) backwards;
+}
+
+.cover-in :is(.callout, .guide) {
+  animation: appear 0.35s ease 0.3s backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: var(--from);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Scrolling: chapters print in as they come up from the bottom of the screen.
+   Tied to scroll position, so nothing waits on JavaScript: a browser without
+   view timelines, or a reader who asks for less motion, gets the finished page.
+   Ranges are shares of the screen height, so each plays where it can be watched,
+   tall blocks finish as soon as short ones, and anchor jumps land on finished
+   content on short screens too. Each timeline
+   is declared after `animation`, which would otherwise reset it. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chapter > * {
+      animation: scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0vh entry 35vh;
+    }
+
+    .chapter > h2 {
+      animation-range: entry 5vh entry 40vh;
+    }
+
+    .chapter::after {
+      transform-origin: left;
+      animation: scroll-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 10vh entry 45vh;
+    }
+
+    .figure {
+      view-timeline: --figure block;
+    }
+
+    .figure > * {
+      animation: scroll-rise linear both;
+      animation-timeline: --figure;
+      animation-range: entry 0vh entry 35vh;
+    }
+
+    /* The balloons on a figure land in number order. They are centred with
+       `transform`, so only `scale` may move them. It applies outside that
+       translate, so it grows from the corner, which is where the centre lands. */
+    .figure .pin {
+      transform-origin: 0 0;
+      animation: scroll-pin linear both;
+      animation-timeline: --figure;
+      animation-range: entry calc(25vh + var(--i) * 7vh) entry calc(35vh + var(--i) * 7vh);
+    }
+
+    .reveal-row > *,
+    .reveal {
+      animation: scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0vh entry 35vh;
+    }
+
+    /* Keyboard focus shows its block finished. Not :focus-within: a mouse press
+       would move the link from under the pointer and lose the click. */
+    :is(.reveal, .reveal-row > *):is(:focus-visible, :has(:focus-visible)) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes scroll-rise {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes scroll-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes scroll-pin {
+  from {
+    opacity: 0;
+    scale: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    /* Colour and fade changes stay; anything that moves jumps. */
+    transition-property: color, background-color, border-color, fill, opacity !important;
     scroll-behavior: auto !important;
+  }
+
+  .sheet[open],
+  .menu-in,
+  .success-in {
+    animation: appear 0.2s ease !important;
   }
 }

@@ -1,8 +1,9 @@
 import React from 'react';
 
 // A manual's chapter opening: the section number at poster size, then the title.
-const SectionTitle = ({ n, children, tone = 'border-ink' }) => (
-  <div className={`flex flex-wrap items-end gap-x-[min(1.25rem,5vw)] gap-y-3 border-b-2 pb-5 sm:gap-x-8 ${tone}`}>
+// The rule under it is its own box, so it can draw itself on scroll.
+const SectionTitle = ({ n, children }) => (
+  <div className="chapter relative flex flex-wrap items-end gap-x-[min(1.25rem,5vw)] gap-y-3 pb-[1.375rem] after:absolute after:inset-x-0 after:bottom-0 after:border-b-2 after:border-current sm:gap-x-8">
     <span className="numeral" aria-hidden="true">
       {n}
     </span>
